@@ -120,8 +120,16 @@
 							<levels>
 								<!-- ch-usage: expected -->
 								<!-- ch-note: Mandatory if the StopPlace has more than one level. -->
-								<Level id="ch:1:level:162:164789:0" version="1"><!-- ch-usage: expected --><!-- ch-note: Mandatory if the StopPlace has more than one level. --></Level>
-								<Level id="ch:1:level:162:164789:-1" version="1"/>
+								<Level id="ch:1:level:162:164789:0" version="1">
+									<!-- ch-usage: expected -->
+									<!-- ch-note: Mandatory if the StopPlace has more than one level. -->
+									<Name lang="de"><!-- ch-usage: mandatory -->Erdgeschoss</Name>
+									<PublicCode><!-- ch-usage: mandatory -->0</PublicCode>
+								</Level>
+								<Level id="ch:1:level:162:164789:-1" version="1">
+									<Name lang="de">Unterführung</Name>
+									<PublicCode>-1</PublicCode>
+								</Level>
 							 </levels>
 							<entrances>
 								<!-- ch-usage: optional -->
