@@ -276,6 +276,33 @@
       <td>Mandatory if the StopPlace has more than one level.</td>
     </tr>
     <tr>
+      <td>++</td>
+      <td>Name</td>
+      <td>mandatory</td>
+      <td>0..1</td>
+      <td>MultilingualString</td>
+      <td>Name of LEVEL.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>+++</td>
+      <td>@lang</td>
+      <td>mandatory</td>
+      <td>1..1</td>
+      <td>xsd:string</td>
+      <td>Attribute lang</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>++</td>
+      <td>PublicCode</td>
+      <td>mandatory</td>
+      <td>0..1</td>
+      <td>PublicCodeStructure</td>
+      <td>Public code for LEVEL.</td>
+      <td> </td>
+    </tr>
+    <tr>
       <td> </td>
       <td>entrances</td>
       <td>optional</td>
@@ -426,7 +453,16 @@
       <td>0..1</td>
       <td>MultilingualString</td>
       <td>Name of EQUIPMENT.</td>
-      <td> </td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (Toilette - “Bezeichnung”).</td>
+    </tr>
+    <tr>
+      <td>++</td>
+      <td>Note</td>
+      <td>optional</td>
+      <td>0..1</td>
+      <td>MultilingualString</td>
+      <td>Further description or other comment for internal use by OPERATOR.</td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (Toilette - “Zusätzliche Informationen”).</td>
     </tr>
     <tr>
       <td>++</td>

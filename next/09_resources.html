@@ -1521,6 +1521,15 @@ referenced to define facilities of a site.</p>
     </tr>
     <tr>
       <td> </td>
+      <td>PassengerInformationEquipmentList</td>
+      <td>expected</td>
+      <td>0..1</td>
+      <td>PassengerInformationEquipmentListOfEnumerations</td>
+      <td>List of PASSENGER INFORMATION Equipments.</td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (<code class="language-plaintext highlighter-rouge">realTimeDepartures</code> and <code class="language-plaintext highlighter-rouge">realTimeDisruptions</code>: set if Kundeninformation - “dynamisch/optisch”.</td>
+    </tr>
+    <tr>
+      <td> </td>
       <td>SanitaryFacilityList</td>
       <td>expected</td>
       <td>0..1</td>
@@ -1578,6 +1587,9 @@ referenced to define facilities of a site.</p>
   <span class="nt">&lt;MobilityFacilityList&gt;</span>
     <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (`suitableForWheelchair`: Autonome Benutzbarkeit - "Voraussetzungen erfüllt"; `boardingAssistance`: AutonomeBenutzbarkeit - "Hilfestellung durch Personal"; `stepFreeAccess`: Haltekante - "Niveaugleicher Einstieg";`tactilePlatformEdges`: Haltekante - "Taktil-visuelle Markierung Perronfläche"). Additional allowed value if no data in ATLAS: `unknown`. --&gt;</span>
   <span class="nt">&lt;/MobilityFacilityList&gt;</span>
+  <span class="nt">&lt;PassengerInformationEquipmentList&gt;</span>realTimeDepartures realTimeDisruptions
+    <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (`realTimeDepartures` and `realTimeDisruptions`: set if Kundeninformation - "dynamisch/optisch". --&gt;</span>
+  <span class="nt">&lt;/PassengerInformationEquipmentList&gt;</span>
   <span class="nt">&lt;SanitaryFacilityList&gt;</span>toilet wheelchairAccessToilet
     <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (Toiletten - "Rollstuhlgängige Toilette). Presence or absence of `wheelchairAccessToilet toilet`. --&gt;</span>
   <span class="nt">&lt;/SanitaryFacilityList&gt;</span>

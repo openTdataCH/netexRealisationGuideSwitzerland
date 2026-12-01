@@ -19,6 +19,11 @@
     <!-- Will be used at least in the export from ATLAS to ERSAD -->
     <Parking id="ch:1:sloid:169:943587" version="1">
       <!-- Currently only very minimal as we don't have more information (e.g. no coordinates). -->
+      <privateCodes>
+        <PrivateCode type="sloid">ch:1:sloid:169:943587
+          <!-- Mandatory if a SLOID exists. -->
+        </PrivateCode>
+      </privateCodes>
       <Name>Places de stationnement</Name>
       <ParentSiteRef ref="ch:1:sloid:169" version="1"/>
       <parkingAreas>
@@ -26,7 +31,9 @@
           <!-- Used to tell there is parking for handicapped people -->
           <parkingProperties>
             <ParkingProperties id="ch:1:sloid:169:943587:parkingArea:parkingProperties" version="1">
-              <ParkingUserTypes>all registeredDisabled</ParkingUserTypes>
+              <ParkingUserTypes>all registeredDisabled
+                <!-- Will be exported from ATLAS for ERA TSI PRM (`all`: Parkplatz - "Parkplätze"; `registeredDisabled`: Parkplatz - "Parkplätze für Gehbehinderte"). -->
+              </ParkingUserTypes>
             </ParkingProperties>
           </parkingProperties>
         </ParkingArea>

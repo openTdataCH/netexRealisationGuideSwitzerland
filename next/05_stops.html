@@ -390,6 +390,33 @@
     </tr>
     <tr>
       <td>++</td>
+      <td>privateCodes</td>
+      <td>expected</td>
+      <td>1..1</td>
+      <td>PrivateCodesStructure</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>+++</td>
+      <td>PrivateCode</td>
+      <td>expected</td>
+      <td>0..*</td>
+      <td>PrivateCodeStructure</td>
+      <td> </td>
+      <td>Mandatory if a SLOID exists.</td>
+    </tr>
+    <tr>
+      <td>++++</td>
+      <td>@type</td>
+      <td>mandatory</td>
+      <td>1..1</td>
+      <td>xsd:string</td>
+      <td>Attribute type</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>++</td>
       <td>Name</td>
       <td>optional</td>
       <td>0..1</td>
@@ -449,7 +476,7 @@
       <td>0..1</td>
       <td>ParkingUserListOfEnumerations</td>
       <td>Type of users: disabled, all etc.</td>
-      <td> </td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (<code class="language-plaintext highlighter-rouge">all</code>: Parkplatz - “Parkplätze”; <code class="language-plaintext highlighter-rouge">registeredDisabled</code>: Parkplatz - “Parkplätze für Gehbehinderte”).</td>
     </tr>
     <tr>
       <td> </td>
@@ -497,6 +524,11 @@
     <span class="c">&lt;!-- Will be used at least in the export from ATLAS to ERSAD --&gt;</span>
     <span class="nt">&lt;Parking</span> <span class="na">id=</span><span class="s">"ch:1:sloid:169:943587"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
       <span class="c">&lt;!-- Currently only very minimal as we don't have more information (e.g. no coordinates). --&gt;</span>
+      <span class="nt">&lt;privateCodes&gt;</span>
+        <span class="nt">&lt;PrivateCode</span> <span class="na">type=</span><span class="s">"sloid"</span><span class="nt">&gt;</span>ch:1:sloid:169:943587
+          <span class="c">&lt;!-- Mandatory if a SLOID exists. --&gt;</span>
+        <span class="nt">&lt;/PrivateCode&gt;</span>
+      <span class="nt">&lt;/privateCodes&gt;</span>
       <span class="nt">&lt;Name&gt;</span>Places de stationnement<span class="nt">&lt;/Name&gt;</span>
       <span class="nt">&lt;ParentSiteRef</span> <span class="na">ref=</span><span class="s">"ch:1:sloid:169"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
       <span class="nt">&lt;parkingAreas&gt;</span>
@@ -504,7 +536,9 @@
           <span class="c">&lt;!-- Used to tell there is parking for handicapped people --&gt;</span>
           <span class="nt">&lt;parkingProperties&gt;</span>
             <span class="nt">&lt;ParkingProperties</span> <span class="na">id=</span><span class="s">"ch:1:sloid:169:943587:parkingArea:parkingProperties"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
-              <span class="nt">&lt;ParkingUserTypes&gt;</span>all registeredDisabled<span class="nt">&lt;/ParkingUserTypes&gt;</span>
+              <span class="nt">&lt;ParkingUserTypes&gt;</span>all registeredDisabled
+                <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (`all`: Parkplatz - "Parkplätze"; `registeredDisabled`: Parkplatz - "Parkplätze für Gehbehinderte"). --&gt;</span>
+              <span class="nt">&lt;/ParkingUserTypes&gt;</span>
             <span class="nt">&lt;/ParkingProperties&gt;</span>
           <span class="nt">&lt;/parkingProperties&gt;</span>
         <span class="nt">&lt;/ParkingArea&gt;</span>
@@ -745,7 +779,7 @@ Note that a <code class="language-plaintext highlighter-rouge">StopPlace</code> 
       <td>0..1</td>
       <td>normalizedString</td>
       <td>Timezone name at LOCALE.</td>
-      <td>Must be present, when not in DefaultTimeZone.</td>
+      <td>Must be present if not in DefaultTimeZone.</td>
     </tr>
     <tr>
       <td> </td>
@@ -766,6 +800,33 @@ Note that a <code class="language-plaintext highlighter-rouge">StopPlace</code> 
       <td>Mandatory if the StopPlace has more than one level.</td>
     </tr>
     <tr>
+      <td>++</td>
+      <td>Name</td>
+      <td>mandatory</td>
+      <td>0..1</td>
+      <td>MultilingualString</td>
+      <td>Name of LEVEL.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>+++</td>
+      <td>@lang</td>
+      <td>mandatory</td>
+      <td>1..1</td>
+      <td>xsd:string</td>
+      <td>Attribute lang</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>++</td>
+      <td>PublicCode</td>
+      <td>mandatory</td>
+      <td>0..1</td>
+      <td>PublicCodeStructure</td>
+      <td>Public code for LEVEL.</td>
+      <td> </td>
+    </tr>
+    <tr>
       <td> </td>
       <td>entrances</td>
       <td>optional</td>
@@ -781,7 +842,7 @@ Note that a <code class="language-plaintext highlighter-rouge">StopPlace</code> 
       <td>0..*</td>
       <td>StopPlaceEntrance_VersionStructure</td>
       <td>Passenger Entrance to a STOP PLACE.</td>
-      <td>Currently only the sloid is known. From this point all references to accessibility are made in Switzerland</td>
+      <td>Currently only the SLOID is known. From this point all references to accessibility are made in Switzerland</td>
     </tr>
     <tr>
       <td> </td>
@@ -916,7 +977,16 @@ Note that a <code class="language-plaintext highlighter-rouge">StopPlace</code> 
       <td>0..1</td>
       <td>MultilingualString</td>
       <td>Name of EQUIPMENT.</td>
-      <td> </td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (Toilette - “Bezeichnung”).</td>
+    </tr>
+    <tr>
+      <td>++</td>
+      <td>Note</td>
+      <td>optional</td>
+      <td>0..1</td>
+      <td>MultilingualString</td>
+      <td>Further description or other comment for internal use by OPERATOR.</td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (Toilette - “Zusätzliche Informationen”).</td>
     </tr>
     <tr>
       <td>++</td>
@@ -1088,20 +1158,25 @@ Note that a <code class="language-plaintext highlighter-rouge">StopPlace</code> 
   <span class="nt">&lt;/TopographicPlaceRef&gt;</span>
   <span class="nt">&lt;Locale&gt;</span>
     <span class="nt">&lt;TimeZone&gt;</span>Europe/Zurich
-      <span class="c">&lt;!-- Must be present, when not in DefaultTimeZone. --&gt;</span>
+      <span class="c">&lt;!-- Must be present if not in DefaultTimeZone. --&gt;</span>
     <span class="nt">&lt;/TimeZone&gt;</span>
   <span class="nt">&lt;/Locale&gt;</span>
   <span class="nt">&lt;levels&gt;</span>
     <span class="c">&lt;!-- Mandatory if the StopPlace has more than one level. --&gt;</span>
     <span class="nt">&lt;Level</span> <span class="na">id=</span><span class="s">"ch:1:level:162:164789:0"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
       <span class="c">&lt;!-- Mandatory if the StopPlace has more than one level. --&gt;</span>
+      <span class="nt">&lt;Name</span> <span class="na">lang=</span><span class="s">"de"</span><span class="nt">&gt;</span>Erdgeschoss<span class="nt">&lt;/Name&gt;</span>
+      <span class="nt">&lt;PublicCode&gt;</span>0<span class="nt">&lt;/PublicCode&gt;</span>
     <span class="nt">&lt;/Level&gt;</span>
-    <span class="nt">&lt;Level</span> <span class="na">id=</span><span class="s">"ch:1:level:162:164789:-1"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+    <span class="nt">&lt;Level</span> <span class="na">id=</span><span class="s">"ch:1:level:162:164789:-1"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+      <span class="nt">&lt;Name</span> <span class="na">lang=</span><span class="s">"de"</span><span class="nt">&gt;</span>Unterführung<span class="nt">&lt;/Name&gt;</span>
+      <span class="nt">&lt;PublicCode&gt;</span>-1<span class="nt">&lt;/PublicCode&gt;</span>
+    <span class="nt">&lt;/Level&gt;</span>
   <span class="nt">&lt;/levels&gt;</span>
   <span class="nt">&lt;entrances&gt;</span>
     <span class="c">&lt;!-- We currently use this for the reference point that each Swiss stop uses. Unfortunately it currently has no Centroid and coordinates --&gt;</span>
     <span class="nt">&lt;StopPlaceEntrance</span> <span class="na">id=</span><span class="s">"ch:1:sloid:162:164789"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
-      <span class="c">&lt;!-- Currently only the sloid is known. From this point all references to accessibility are made in Switzerland --&gt;</span>
+      <span class="c">&lt;!-- Currently only the SLOID is known. From this point all references to accessibility are made in Switzerland --&gt;</span>
       <span class="nt">&lt;Name&gt;</span>Point of reference.<span class="nt">&lt;/Name&gt;</span>
     <span class="nt">&lt;/StopPlaceEntrance&gt;</span>
   <span class="nt">&lt;/entrances&gt;</span>
@@ -1162,7 +1237,12 @@ Note that a <code class="language-plaintext highlighter-rouge">StopPlace</code> 
       <span class="nt">&lt;/Ramp&gt;</span>
     <span class="nt">&lt;/AccessVehicleEquipment&gt;</span>
     <span class="nt">&lt;SanitaryEquipment</span> <span class="na">id=</span><span class="s">"ch:1:sloid:171:51406"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
-      <span class="nt">&lt;Name&gt;</span>Toilette<span class="nt">&lt;/Name&gt;</span>
+      <span class="nt">&lt;Name&gt;</span>Toilette
+        <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (Toilette - "Bezeichnung"). --&gt;</span>
+      <span class="nt">&lt;/Name&gt;</span>
+      <span class="nt">&lt;Note&gt;</span>5 Münztoiletten
+        <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (Toilette - "Zusätzliche Informationen"). --&gt;</span>
+      <span class="nt">&lt;/Note&gt;</span>
       <span class="nt">&lt;AccessibilityAssessment</span> <span class="na">id=</span><span class="s">"ch:1:sloid:171:51406:aa"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
         <span class="nt">&lt;MobilityImpairedAccess&gt;</span>false<span class="nt">&lt;/MobilityImpairedAccess&gt;</span>
         <span class="nt">&lt;limitations&gt;</span>
@@ -1819,7 +1899,7 @@ as its parent.</li>
       <td>0..1</td>
       <td>accessibilityLimitations_RelStructure</td>
       <td>The ACCESSIBILITY LIMITATION that apply to component.</td>
-      <td>Accessibility. AccessibilityLimitations can be omitted if MobilityImpairedaccess is set to true and no additional information needs to be conveyed.</td>
+      <td>AccessibilityLimitations can be omitted if MobilityImpairedaccess is set to true and no additional information needs to be conveyed.</td>
     </tr>
     <tr>
       <td>+</td>
@@ -1828,7 +1908,7 @@ as its parent.</li>
       <td>0..*</td>
       <td>AccessibilityLimitation_VersionedChildStructure</td>
       <td>Assessment of the accessibility of a SITE.</td>
-      <td>Accessibility. The types of access that are offered to account for mobility and sensory impairments.</td>
+      <td>The types of access that are offered to account for mobility and sensory impairments.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -1837,7 +1917,7 @@ as its parent.</li>
       <td>1..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE is wheelchair accessible.</td>
-      <td>Accessibility. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -1846,7 +1926,7 @@ as its parent.</li>
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has step free access.</td>
-      <td>Accessibility. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -1855,7 +1935,7 @@ as its parent.</li>
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has stair free access, in comparison with step free access one single step in the route is allowed. +v2.0</td>
-      <td>Accessibility. Not mandatory in EPIAP, but very useful for perambulators, assisted wheelchairs, bicycles, heavy luggage. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>Not mandatory in EPIAP, but very useful for perambulators, assisted wheelchairs, bicycles, heavy luggage. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -1864,7 +1944,7 @@ as its parent.</li>
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has ramp free access. Ramp free isn’t necessary absolute. If a ramp is not steep, then a PLACE can still be considered ramp free.</td>
-      <td>Accessibility. Reachable without steep ramps, stairs, or steps. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>Reachable without steep ramps, stairs, or steps. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -1873,7 +1953,7 @@ as its parent.</li>
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether the platform is high enough and gap is small enough for level access into vehicle. At least at a designated wheelchair door position the gap between platform and vehicle floor (of level access vehicle) does not exceed 75 mm measured horizontally and 50 mm measured vertically including sliding step (according to PRM TSI).</td>
-      <td>Accessibility. Whether the platform is high enough and gap is small enough for level access to vehicle. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>Whether the platform is high enough and gap is small enough for level access to vehicle. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -1882,7 +1962,7 @@ as its parent.</li>
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has audible signals for the visually impaired.</td>
-      <td>Accessibility. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -1891,7 +1971,7 @@ as its parent.</li>
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has visual signals for the hearing impaired.</td>
-      <td>Accessibility. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -1900,7 +1980,7 @@ as its parent.</li>
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has tactile guidance.</td>
-      <td>Accessibility. Whether the object has tactileGuidance (for the visually impaired). If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>Whether the object has tactileGuidance (for the visually impaired). If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -1909,7 +1989,7 @@ as its parent.</li>
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE allows guide dog access.</td>
-      <td>Accessibility. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
   </tbody>
 </table>
@@ -1924,35 +2004,35 @@ as its parent.</li>
     <span class="c">&lt;!-- Accessibility. Overall assessment for mobility and sensory impaired users. Allowed values: `true, false, partial, unknown`. `partial` means that AccessibiltyAssessments have to exist at lower levels like Quays or other elements. Some Quays may not be accessible if partial is used on the StopPlace. --&gt;</span>
   <span class="nt">&lt;/MobilityImpairedAccess&gt;</span>
   <span class="nt">&lt;limitations&gt;</span>
-    <span class="c">&lt;!-- Accessibility. AccessibilityLimitations can be omitted if MobilityImpairedaccess is set to true and no additional information needs to be conveyed. --&gt;</span>
+    <span class="c">&lt;!-- AccessibilityLimitations can be omitted if MobilityImpairedaccess is set to true and no additional information needs to be conveyed. --&gt;</span>
     <span class="nt">&lt;AccessibilityLimitation&gt;</span>
-      <span class="c">&lt;!-- Accessibility. The types of access that are offered to account for mobility and sensory impairments. --&gt;</span>
+      <span class="c">&lt;!-- The types of access that are offered to account for mobility and sensory impairments. --&gt;</span>
       <span class="nt">&lt;WheelchairAccess&gt;</span>true
-        <span class="c">&lt;!-- Accessibility. Allowed values: `true, false, partial, unknown`. --&gt;</span>
+        <span class="c">&lt;!-- Allowed values: `true, false, partial, unknown`. --&gt;</span>
       <span class="nt">&lt;/WheelchairAccess&gt;</span>
       <span class="nt">&lt;StepFreeAccess&gt;</span>true
-        <span class="c">&lt;!-- Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
+        <span class="c">&lt;!-- If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
       <span class="nt">&lt;/StepFreeAccess&gt;</span>
       <span class="nt">&lt;StairFreeAccess&gt;</span>true
-        <span class="c">&lt;!-- Accessibility. Not mandatory in EPIAP, but very useful for perambulators, assisted wheelchairs, bicycles, heavy luggage. Allowed values: `true, false, partial, unknown`. --&gt;</span>
+        <span class="c">&lt;!-- Not mandatory in EPIAP, but very useful for perambulators, assisted wheelchairs, bicycles, heavy luggage. Allowed values: `true, false, partial, unknown`. --&gt;</span>
       <span class="nt">&lt;/StairFreeAccess&gt;</span>
       <span class="nt">&lt;RampFreeAccess&gt;</span>true
-        <span class="c">&lt;!-- Accessibility. Reachable without steep ramps, stairs, or steps. Allowed values: `true, false, partial, unknown`. --&gt;</span>
+        <span class="c">&lt;!-- Reachable without steep ramps, stairs, or steps. Allowed values: `true, false, partial, unknown`. --&gt;</span>
       <span class="nt">&lt;/RampFreeAccess&gt;</span>
       <span class="nt">&lt;LevelAccessIntoVehicle&gt;</span>true
-        <span class="c">&lt;!-- Accessibility. Whether the platform is high enough and gap is small enough for level access to vehicle. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
+        <span class="c">&lt;!-- Whether the platform is high enough and gap is small enough for level access to vehicle. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
       <span class="nt">&lt;/LevelAccessIntoVehicle&gt;</span>
       <span class="nt">&lt;AudibleSignalsAvailable&gt;</span>true
-        <span class="c">&lt;!-- Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
+        <span class="c">&lt;!-- If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
       <span class="nt">&lt;/AudibleSignalsAvailable&gt;</span>
       <span class="nt">&lt;VisualSignsAvailable&gt;</span>true
-        <span class="c">&lt;!-- Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
+        <span class="c">&lt;!-- If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
       <span class="nt">&lt;/VisualSignsAvailable&gt;</span>
       <span class="nt">&lt;TactileGuidanceAvailable&gt;</span>true
-        <span class="c">&lt;!-- Accessibility. Whether the object has tactileGuidance (for the visually impaired). If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
+        <span class="c">&lt;!-- Whether the object has tactileGuidance (for the visually impaired). If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
       <span class="nt">&lt;/TactileGuidanceAvailable&gt;</span>
       <span class="nt">&lt;GuideDogAccess&gt;</span>true
-        <span class="c">&lt;!-- Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
+        <span class="c">&lt;!-- If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. --&gt;</span>
       <span class="nt">&lt;/GuideDogAccess&gt;</span>
     <span class="nt">&lt;/AccessibilityLimitation&gt;</span>
   <span class="nt">&lt;/limitations&gt;</span>
@@ -2073,6 +2153,33 @@ as its parent.</li>
   <tbody>
     <tr>
       <td> </td>
+      <td>privateCodes</td>
+      <td>expected</td>
+      <td>1..1</td>
+      <td>PrivateCodesStructure</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>+</td>
+      <td>PrivateCode</td>
+      <td>expected</td>
+      <td>0..*</td>
+      <td>PrivateCodeStructure</td>
+      <td> </td>
+      <td>Mandatory if a SLOID exists.</td>
+    </tr>
+    <tr>
+      <td>++</td>
+      <td>@type</td>
+      <td>mandatory</td>
+      <td>1..1</td>
+      <td>xsd:string</td>
+      <td>Attribute type</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
       <td>Name</td>
       <td>mandatory</td>
       <td>0..1</td>
@@ -2082,12 +2189,30 @@ as its parent.</li>
     </tr>
     <tr>
       <td> </td>
+      <td>Description</td>
+      <td>optional</td>
+      <td>0..1</td>
+      <td>MultilingualString</td>
+      <td> </td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (Referenzpunkt - “Hinweise zum Referenzpunkt”).</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><a href="/netexRealisationGuideSwitzerland/next/tables/Centroid.html">Centroid</a></td>
+      <td>expected</td>
+      <td>0..1</td>
+      <td>SimplePoint_VersionStructure</td>
+      <td>Centre Coordinates of ZONE.</td>
+      <td>Will be exported from ATLAS for ERA TSI PRM.</td>
+    </tr>
+    <tr>
+      <td> </td>
       <td><a href="/netexRealisationGuideSwitzerland/next/tables/AccessibilityAssessment.html">AccessibilityAssessment</a></td>
       <td>mandatory</td>
       <td>0..1</td>
       <td>AccessibilityAssessment_VersionedChildStructure</td>
       <td>Accessibility values associated with LEVEL.</td>
-      <td>Accessibility. See the element’s table for all details.</td>
+      <td>Accessibility.</td>
     </tr>
     <tr>
       <td> </td>
@@ -2125,11 +2250,26 @@ as its parent.</li>
 
 <div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
 <span class="nt">&lt;StopPlaceEntrance</span> <span class="na">id=</span><span class="s">"ch:1:entrance:7000:1"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+  <span class="nt">&lt;privateCodes&gt;</span>
+    <span class="nt">&lt;PrivateCode</span> <span class="na">type=</span><span class="s">"sloid"</span><span class="nt">&gt;</span>ch:1:sloid:7000:1
+      <span class="c">&lt;!-- Mandatory if a SLOID exists. --&gt;</span>
+    <span class="nt">&lt;/PrivateCode&gt;</span>
+  <span class="nt">&lt;/privateCodes&gt;</span>
   <span class="nt">&lt;Name&gt;</span>Haupteingang West
     <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (Referenzpunkt - "Bezeichnung"). --&gt;</span>
   <span class="nt">&lt;/Name&gt;</span>
+  <span class="nt">&lt;Description&gt;</span>Zugang zu Tram und Bus.
+    <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (Referenzpunkt - "Hinweise zum Referenzpunkt"). --&gt;</span>
+  <span class="nt">&lt;/Description&gt;</span>
+  <span class="nt">&lt;Centroid&gt;</span>
+    <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM. --&gt;</span>
+    <span class="nt">&lt;Location&gt;</span>
+      <span class="nt">&lt;Longitude&gt;</span>7.4400<span class="nt">&lt;/Longitude&gt;</span>
+      <span class="nt">&lt;Latitude&gt;</span>46.9485<span class="nt">&lt;/Latitude&gt;</span>
+    <span class="nt">&lt;/Location&gt;</span>
+  <span class="nt">&lt;/Centroid&gt;</span>
   <span class="nt">&lt;AccessibilityAssessment</span> <span class="na">id=</span><span class="s">"generated-2"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
-    <span class="c">&lt;!-- Accessibility. See the element's table for all details. --&gt;</span>
+    <span class="c">&lt;!-- Accessibility. --&gt;</span>
     <span class="nt">&lt;MobilityImpairedAccess&gt;</span>true<span class="nt">&lt;/MobilityImpairedAccess&gt;</span>
     <span class="nt">&lt;limitations&gt;</span>
       <span class="nt">&lt;AccessibilityLimitation&gt;</span>
@@ -2570,6 +2710,15 @@ The booking / contact information can be found in the accompanying <code class="
     </tr>
     <tr>
       <td> </td>
+      <td>PassengerInformationEquipmentList</td>
+      <td>expected</td>
+      <td>0..1</td>
+      <td>PassengerInformationEquipmentListOfEnumerations</td>
+      <td>List of PASSENGER INFORMATION Equipments.</td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (<code class="language-plaintext highlighter-rouge">realTimeDepartures</code> and <code class="language-plaintext highlighter-rouge">realTimeDisruptions</code>: set if Kundeninformation - “dynamisch/optisch”.</td>
+    </tr>
+    <tr>
+      <td> </td>
       <td>SanitaryFacilityList</td>
       <td>expected</td>
       <td>0..1</td>
@@ -2632,6 +2781,9 @@ The booking / contact information can be found in the accompanying <code class="
   <span class="nt">&lt;MobilityFacilityList&gt;</span>
     <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (`suitableForWheelchair`: Autonome Benutzbarkeit - "Voraussetzungen erfüllt"; `boardingAssistance`: AutonomeBenutzbarkeit - "Hilfestellung durch Personal"; `stepFreeAccess`: Haltekante - "Niveaugleicher Einstieg";`tactilePlatformEdges`: Haltekante - "Taktil-visuelle Markierung Perronfläche"). Additional allowed value if no data in ATLAS: `unknown`. --&gt;</span>
   <span class="nt">&lt;/MobilityFacilityList&gt;</span>
+  <span class="nt">&lt;PassengerInformationEquipmentList&gt;</span>realTimeDepartures realTimeDisruptions
+    <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (`realTimeDepartures` and `realTimeDisruptions`: set if Kundeninformation - "dynamisch/optisch". --&gt;</span>
+  <span class="nt">&lt;/PassengerInformationEquipmentList&gt;</span>
   <span class="nt">&lt;SanitaryFacilityList&gt;</span>toilet wheelchairAccessToilet
     <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (Toiletten - "Rollstuhlgängige Toilette). Presence or absence of `wheelchairAccessToilet toilet`. --&gt;</span>
   <span class="nt">&lt;/SanitaryFacilityList&gt;</span>

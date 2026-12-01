@@ -1,10 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <StopPlaceEntrance id="ch:1:entrance:7000:1" version="1">
+  <privateCodes>
+    <PrivateCode type="sloid">ch:1:sloid:7000:1
+      <!-- Mandatory if a SLOID exists. -->
+    </PrivateCode>
+  </privateCodes>
   <Name>Haupteingang West
     <!-- Will be exported from ATLAS for ERA TSI PRM (Referenzpunkt - "Bezeichnung"). -->
   </Name>
+  <Description>Zugang zu Tram und Bus.
+    <!-- Will be exported from ATLAS for ERA TSI PRM (Referenzpunkt - "Hinweise zum Referenzpunkt"). -->
+  </Description>
+  <Centroid>
+    <!-- Will be exported from ATLAS for ERA TSI PRM. -->
+    <Location>
+      <Longitude>7.4400</Longitude>
+      <Latitude>46.9485</Latitude>
+    </Location>
+  </Centroid>
   <AccessibilityAssessment id="generated-2" version="1">
-    <!-- Accessibility. See the element's table for all details. -->
+    <!-- Accessibility. -->
     <MobilityImpairedAccess>true</MobilityImpairedAccess>
     <limitations>
       <AccessibilityLimitation>

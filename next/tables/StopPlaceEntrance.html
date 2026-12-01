@@ -232,6 +232,33 @@
   <tbody>
     <tr>
       <td> </td>
+      <td>privateCodes</td>
+      <td>expected</td>
+      <td>1..1</td>
+      <td>PrivateCodesStructure</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>+</td>
+      <td>PrivateCode</td>
+      <td>expected</td>
+      <td>0..*</td>
+      <td>PrivateCodeStructure</td>
+      <td> </td>
+      <td>Mandatory if a SLOID exists.</td>
+    </tr>
+    <tr>
+      <td>++</td>
+      <td>@type</td>
+      <td>mandatory</td>
+      <td>1..1</td>
+      <td>xsd:string</td>
+      <td>Attribute type</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
       <td>Name</td>
       <td>mandatory</td>
       <td>0..1</td>
@@ -241,12 +268,30 @@
     </tr>
     <tr>
       <td> </td>
+      <td>Description</td>
+      <td>optional</td>
+      <td>0..1</td>
+      <td>MultilingualString</td>
+      <td> </td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (Referenzpunkt - “Hinweise zum Referenzpunkt”).</td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td><a href="/netexRealisationGuideSwitzerland/next/tables/Centroid.html">Centroid</a></td>
+      <td>expected</td>
+      <td>0..1</td>
+      <td>SimplePoint_VersionStructure</td>
+      <td>Centre Coordinates of ZONE.</td>
+      <td>Will be exported from ATLAS for ERA TSI PRM.</td>
+    </tr>
+    <tr>
+      <td> </td>
       <td><a href="/netexRealisationGuideSwitzerland/next/tables/AccessibilityAssessment.html">AccessibilityAssessment</a></td>
       <td>mandatory</td>
       <td>0..1</td>
       <td>AccessibilityAssessment_VersionedChildStructure</td>
       <td>Accessibility values associated with LEVEL.</td>
-      <td>Accessibility. See the element’s table for all details.</td>
+      <td>Accessibility.</td>
     </tr>
     <tr>
       <td> </td>

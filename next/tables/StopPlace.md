@@ -27,11 +27,14 @@ In some cases the id of a StopPlace is not a SLOID.
 | + | [SiteFacilitySet](SiteFacilitySet.md) | expected | 0..* | SiteFacilitySetStructure | Set of enumerated FACILITY values that are relevant to a SITE (names based on TPEG classifications, augmented with UIC etc.). | In particular for accessibility information. |
 |  | TopographicPlaceRef | optional | 1..* | TopographicPlaceRefStructure |  | Id to the county, community, canton or country. |
 |  | Locale | optional | 0..1 | LocaleStructure |  |  |
-| + | TimeZone | optional | 0..1 | normalizedString | Timezone name at LOCALE. | Must be present, when not in DefaultTimeZone. |
+| + | TimeZone | optional | 0..1 | normalizedString | Timezone name at LOCALE. | Must be present if not in DefaultTimeZone. |
 |  | levels | expected | 0..1 | levels_RelStructure | LEVELs found within SITe. | Mandatory if the StopPlace has more than one level. |
 | + | Level | expected | 0..* | Level_VersionStructure | Level of a Building or SITE. | Mandatory if the StopPlace has more than one level. |
+| ++ | Name | mandatory | 0..1 | MultilingualString | Name of LEVEL. |  |
+| +++ | @lang | mandatory | 1..1 | xsd:string | Attribute lang | |
+| ++ | PublicCode | mandatory | 0..1 | PublicCodeStructure | Public code for LEVEL. |  |
 |  | entrances | optional | 0..1 | siteEntrances_RelStructure | ENTRANCEs to SPACE. | We currently use this for the reference point that each Swiss stop uses. Unfortunately it currently has no Centroid and coordinates |
-| + | [StopPlaceEntrance](StopPlaceEntrance.md) | mandatory | 0..* | StopPlaceEntrance_VersionStructure | Passenger Entrance to a STOP PLACE. | Currently only the sloid is known. From this point all references to accessibility are made in Switzerland |
+| + | [StopPlaceEntrance](StopPlaceEntrance.md) | mandatory | 0..* | StopPlaceEntrance_VersionStructure | Passenger Entrance to a STOP PLACE. | Currently only the SLOID is known. From this point all references to accessibility are made in Switzerland |
 |  | placeEquipments | optional | 0..1 | equipments_RelStructure | Items of EQUIPMENT that may be located in an EQUIPMENT PLACE. | Used in exports for all TSI PRM relevant equipments. Especially in the data transmissions for rail to ERA. We only have Equipments and no EquipmentPlaces. |
 | + | TicketingEquipment | optional | 0..* | unknown |  | Ticketing equipment. |
 | ++ | TicketMachines | expected | 0..1 | boolean | Whether there are ticket machines. | Will be exported from ATLAS for ERA TSI PRM (Billettautomat - "Billettautomat vorhanden"). Mirrored in SiteFacilitySet - ticketMachines. |
@@ -46,7 +49,8 @@ In some cases the id of a StopPlace is not a SLOID.
 | ++ | Hoist | expected | 0..1 | boolean | VEHICLE has a hoist or lift for wheelchairs. | Will be exported from ATLAS for ERA TSI PRM (Haltekante - "Hilfsmittel für Rollstuhl"). May not be set to true for the StopPlace if there is a Quay unaccessible by wheelchair. |
 | ++ | Ramp | expected | 0..1 | boolean | Whether a ramp may be used to access VEHICLE. | Will be exported from ATLAS for ERA TSI PRM (Haltekante - "Hilfsmittel für Rollstuhl"). May not be set to true for the StopPlace if there is a Quay unaccessible by wheelchair. |
 | + | SanitaryEquipment | optional | 0..* | unknown |  |  |
-| ++ | Name | optional | 0..1 | MultilingualString | Name of EQUIPMENT. |  |
+| ++ | Name | optional | 0..1 | MultilingualString | Name of EQUIPMENT. | Will be exported from ATLAS for ERA TSI PRM (Toilette - "Bezeichnung"). |
+| ++ | Note | optional | 0..1 | MultilingualString | Further description or other comment for internal use by OPERATOR. | Will be exported from ATLAS for ERA TSI PRM (Toilette - "Zusätzliche Informationen"). |
 | ++ | [AccessibilityAssessment](AccessibilityAssessment.md) | optional | 0..1 | AccessibilityAssessment_VersionedChildStructure |  |  |
 | ++ | SanitaryFacilityList | mandatory | 0..1 | SanitaryFacilityListOfEnumerations |  | Will be exported from ATLAS for ERA TSI PRM (Toiletten - "Rollstuhlgängige Toilette). Presence or absence of `wheelchairAccessToilet toilet`. Mirrored in SiteFacilitySet - SanitaryFacilityList. |
 | ++ | ToiletsType | optional | 0..1 | ToiletsTypeEnumeration | Indicates the position of using the toilet. | Allowed values: `seated urinal seatedAndUrinal squat`. |

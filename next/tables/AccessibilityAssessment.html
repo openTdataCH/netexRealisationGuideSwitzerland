@@ -246,7 +246,7 @@
       <td>0..1</td>
       <td>accessibilityLimitations_RelStructure</td>
       <td>The ACCESSIBILITY LIMITATION that apply to component.</td>
-      <td>Accessibility. AccessibilityLimitations can be omitted if MobilityImpairedaccess is set to true and no additional information needs to be conveyed.</td>
+      <td>AccessibilityLimitations can be omitted if MobilityImpairedaccess is set to true and no additional information needs to be conveyed.</td>
     </tr>
     <tr>
       <td>+</td>
@@ -255,7 +255,7 @@
       <td>0..*</td>
       <td>AccessibilityLimitation_VersionedChildStructure</td>
       <td>Assessment of the accessibility of a SITE.</td>
-      <td>Accessibility. The types of access that are offered to account for mobility and sensory impairments.</td>
+      <td>The types of access that are offered to account for mobility and sensory impairments.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -264,7 +264,7 @@
       <td>1..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE is wheelchair accessible.</td>
-      <td>Accessibility. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -273,7 +273,7 @@
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has step free access.</td>
-      <td>Accessibility. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -282,7 +282,7 @@
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has stair free access, in comparison with step free access one single step in the route is allowed. +v2.0</td>
-      <td>Accessibility. Not mandatory in EPIAP, but very useful for perambulators, assisted wheelchairs, bicycles, heavy luggage. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>Not mandatory in EPIAP, but very useful for perambulators, assisted wheelchairs, bicycles, heavy luggage. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -291,7 +291,7 @@
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has ramp free access. Ramp free isn’t necessary absolute. If a ramp is not steep, then a PLACE can still be considered ramp free.</td>
-      <td>Accessibility. Reachable without steep ramps, stairs, or steps. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>Reachable without steep ramps, stairs, or steps. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -300,7 +300,7 @@
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether the platform is high enough and gap is small enough for level access into vehicle. At least at a designated wheelchair door position the gap between platform and vehicle floor (of level access vehicle) does not exceed 75 mm measured horizontally and 50 mm measured vertically including sliding step (according to PRM TSI).</td>
-      <td>Accessibility. Whether the platform is high enough and gap is small enough for level access to vehicle. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>Whether the platform is high enough and gap is small enough for level access to vehicle. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -309,7 +309,7 @@
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has audible signals for the visually impaired.</td>
-      <td>Accessibility. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -318,7 +318,7 @@
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has visual signals for the hearing impaired.</td>
-      <td>Accessibility. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -327,7 +327,7 @@
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE has tactile guidance.</td>
-      <td>Accessibility. Whether the object has tactileGuidance (for the visually impaired). If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>Whether the object has tactileGuidance (for the visually impaired). If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
     <tr>
       <td>++</td>
@@ -336,7 +336,7 @@
       <td>0..1</td>
       <td>LimitationStatusEnumeration</td>
       <td>Whether a PLACE allows guide dog access.</td>
-      <td>Accessibility. If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
+      <td>If absent the value <code class="language-plaintext highlighter-rouge">unknown</code> is assumed. Allowed values: <code class="language-plaintext highlighter-rouge">true, false, partial, unknown</code>.</td>
     </tr>
   </tbody>
 </table>

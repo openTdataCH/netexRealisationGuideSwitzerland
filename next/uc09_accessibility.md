@@ -80,17 +80,17 @@ An assessment of the usability by passengers with specific needs, for example, t
 | Sub | Element | Usage | Card | Type | Description | Note |
 |-----|---------|-------|------|------|-------------|------|
 |  | MobilityImpairedAccess | mandatory | 1..1 | LimitationStatusEnumeration | Summary indication as to whether the component is considered to be accessible or not. | Accessibility. Overall assessment for mobility and sensory impaired users. Allowed values: `true, false, partial, unknown`. `partial` means that AccessibiltyAssessments have to exist at lower levels like Quays or other elements. Some Quays may not be accessible if partial is used on the StopPlace. |
-|  | limitations | expected | 0..1 | accessibilityLimitations_RelStructure | The ACCESSIBILITY LIMITATION that apply to component. | Accessibility. AccessibilityLimitations can be omitted if MobilityImpairedaccess is set to true and no additional information needs to be conveyed. |
-| + | AccessibilityLimitation | mandatory | 0..* | AccessibilityLimitation_VersionedChildStructure | Assessment of the accessibility of a SITE. | Accessibility. The types of access that are offered to account for mobility and sensory impairments. |
-| ++ | WheelchairAccess | mandatory | 1..1 | LimitationStatusEnumeration | Whether a PLACE is wheelchair accessible. | Accessibility. Allowed values: `true, false, partial, unknown`. |
-| ++ | StepFreeAccess | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has step free access. | Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
-| ++ | StairFreeAccess | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has stair free access, in comparison with step free access one single step in the route is allowed. +v2.0 | Accessibility. Not mandatory in EPIAP, but very useful for perambulators, assisted wheelchairs, bicycles, heavy luggage. Allowed values: `true, false, partial, unknown`. |
-| ++ | RampFreeAccess | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has ramp free access. Ramp free isn't necessary absolute. If a ramp is not steep, then a PLACE can still be considered ramp free. | Accessibility. Reachable without steep ramps, stairs, or steps. Allowed values: `true, false, partial, unknown`. |
-| ++ | LevelAccessIntoVehicle | expected | 0..1 | LimitationStatusEnumeration | Whether the platform is high enough and gap is small enough for level access into vehicle. At least at a designated wheelchair door position the gap between platform and vehicle floor (of level access vehicle) does not exceed 75 mm measured horizontally and 50 mm measured vertically including sliding step (according to PRM TSI). | Accessibility. Whether the platform is high enough and gap is small enough for level access to vehicle. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
-| ++ | AudibleSignalsAvailable | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has audible signals for the visually impaired. | Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
-| ++ | VisualSignsAvailable | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has visual signals for the hearing impaired. | Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
-| ++ | TactileGuidanceAvailable | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has tactile guidance. | Accessibility. Whether the object has tactileGuidance (for the visually impaired). If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
-| ++ | GuideDogAccess | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE allows guide dog access. | Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
+|  | limitations | expected | 0..1 | accessibilityLimitations_RelStructure | The ACCESSIBILITY LIMITATION that apply to component. | AccessibilityLimitations can be omitted if MobilityImpairedaccess is set to true and no additional information needs to be conveyed. |
+| + | AccessibilityLimitation | mandatory | 0..* | AccessibilityLimitation_VersionedChildStructure | Assessment of the accessibility of a SITE. | The types of access that are offered to account for mobility and sensory impairments. |
+| ++ | WheelchairAccess | mandatory | 1..1 | LimitationStatusEnumeration | Whether a PLACE is wheelchair accessible. | Allowed values: `true, false, partial, unknown`. |
+| ++ | StepFreeAccess | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has step free access. | If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
+| ++ | StairFreeAccess | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has stair free access, in comparison with step free access one single step in the route is allowed. +v2.0 | Not mandatory in EPIAP, but very useful for perambulators, assisted wheelchairs, bicycles, heavy luggage. Allowed values: `true, false, partial, unknown`. |
+| ++ | RampFreeAccess | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has ramp free access. Ramp free isn't necessary absolute. If a ramp is not steep, then a PLACE can still be considered ramp free. | Reachable without steep ramps, stairs, or steps. Allowed values: `true, false, partial, unknown`. |
+| ++ | LevelAccessIntoVehicle | expected | 0..1 | LimitationStatusEnumeration | Whether the platform is high enough and gap is small enough for level access into vehicle. At least at a designated wheelchair door position the gap between platform and vehicle floor (of level access vehicle) does not exceed 75 mm measured horizontally and 50 mm measured vertically including sliding step (according to PRM TSI). | Whether the platform is high enough and gap is small enough for level access to vehicle. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
+| ++ | AudibleSignalsAvailable | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has audible signals for the visually impaired. | If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
+| ++ | VisualSignsAvailable | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has visual signals for the hearing impaired. | If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
+| ++ | TactileGuidanceAvailable | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE has tactile guidance. | Whether the object has tactileGuidance (for the visually impaired). If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
+| ++ | GuideDogAccess | expected | 0..1 | LimitationStatusEnumeration | Whether a PLACE allows guide dog access. | If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. |
 
 
 
@@ -107,35 +107,35 @@ An assessment of the usability by passengers with specific needs, for example, t
     <!-- Accessibility. Overall assessment for mobility and sensory impaired users. Allowed values: `true, false, partial, unknown`. `partial` means that AccessibiltyAssessments have to exist at lower levels like Quays or other elements. Some Quays may not be accessible if partial is used on the StopPlace. -->
   </MobilityImpairedAccess>
   <limitations>
-    <!-- Accessibility. AccessibilityLimitations can be omitted if MobilityImpairedaccess is set to true and no additional information needs to be conveyed. -->
+    <!-- AccessibilityLimitations can be omitted if MobilityImpairedaccess is set to true and no additional information needs to be conveyed. -->
     <AccessibilityLimitation>
-      <!-- Accessibility. The types of access that are offered to account for mobility and sensory impairments. -->
+      <!-- The types of access that are offered to account for mobility and sensory impairments. -->
       <WheelchairAccess>true
-        <!-- Accessibility. Allowed values: `true, false, partial, unknown`. -->
+        <!-- Allowed values: `true, false, partial, unknown`. -->
       </WheelchairAccess>
       <StepFreeAccess>true
-        <!-- Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
+        <!-- If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
       </StepFreeAccess>
       <StairFreeAccess>true
-        <!-- Accessibility. Not mandatory in EPIAP, but very useful for perambulators, assisted wheelchairs, bicycles, heavy luggage. Allowed values: `true, false, partial, unknown`. -->
+        <!-- Not mandatory in EPIAP, but very useful for perambulators, assisted wheelchairs, bicycles, heavy luggage. Allowed values: `true, false, partial, unknown`. -->
       </StairFreeAccess>
       <RampFreeAccess>true
-        <!-- Accessibility. Reachable without steep ramps, stairs, or steps. Allowed values: `true, false, partial, unknown`. -->
+        <!-- Reachable without steep ramps, stairs, or steps. Allowed values: `true, false, partial, unknown`. -->
       </RampFreeAccess>
       <LevelAccessIntoVehicle>true
-        <!-- Accessibility. Whether the platform is high enough and gap is small enough for level access to vehicle. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
+        <!-- Whether the platform is high enough and gap is small enough for level access to vehicle. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
       </LevelAccessIntoVehicle>
       <AudibleSignalsAvailable>true
-        <!-- Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
+        <!-- If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
       </AudibleSignalsAvailable>
       <VisualSignsAvailable>true
-        <!-- Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
+        <!-- If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
       </VisualSignsAvailable>
       <TactileGuidanceAvailable>true
-        <!-- Accessibility. Whether the object has tactileGuidance (for the visually impaired). If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
+        <!-- Whether the object has tactileGuidance (for the visually impaired). If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
       </TactileGuidanceAvailable>
       <GuideDogAccess>true
-        <!-- Accessibility. If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
+        <!-- If absent the value `unknown` is assumed. Allowed values: `true, false, partial, unknown`. -->
       </GuideDogAccess>
     </AccessibilityLimitation>
   </limitations>
@@ -206,8 +206,13 @@ Such information can be encoded using `SitePathLink`s and `PathJunction`s that d
 
 | Sub | Element | Usage | Card | Type | Description | Note |
 |-----|---------|-------|------|------|-------------|------|
+|  | privateCodes | expected | 1..1 | PrivateCodesStructure |  |  |
+| + | PrivateCode | expected | 0..* | PrivateCodeStructure |  | Mandatory if a SLOID exists. |
+| ++ | @type | mandatory | 1..1 | xsd:string | Attribute type | |
 |  | Name | mandatory | 0..1 | MultilingualString | Name of STOP PLACE. | Will be exported from ATLAS for ERA TSI PRM (Referenzpunkt - "Bezeichnung"). |
-|  | [AccessibilityAssessment](./tables/AccessibilityAssessment.md) | mandatory | 0..1 | AccessibilityAssessment_VersionedChildStructure | Accessibility values associated with LEVEL. | Accessibility. See the element's table for all details. |
+|  | Description | optional | 0..1 | MultilingualString |  | Will be exported from ATLAS for ERA TSI PRM (Referenzpunkt - "Hinweise zum Referenzpunkt"). |
+|  | [Centroid](./tables/Centroid.md) | expected | 0..1 | SimplePoint_VersionStructure | Centre Coordinates of ZONE. | Will be exported from ATLAS for ERA TSI PRM. |
+|  | [AccessibilityAssessment](./tables/AccessibilityAssessment.md) | mandatory | 0..1 | AccessibilityAssessment_VersionedChildStructure | Accessibility values associated with LEVEL. | Accessibility. |
 |  | LevelRef | expected | 0..1 | LevelRefStructure |  | Required if more than 1 level present. |
 |  | DroppedKerbOutside | optional | 0..1 | boolean | Whether nearest crossing to ENTRANCE has dropped kerb. | Will be exported from ATLAS for ERA TSI PRM (only set to `true` if Verbindung from Parkplatz with "Stufenfreier Zugang" = Ja). To indicate starting point relevant for AccessibilityAssessments of Quays etc. |
 |  | DropOffPointClose | optional | 0..1 | boolean | Whether there is a drop off point close by to ENTRANCE. | Will be exported from ATLAS for ERA TSI PRM (only set to `true` if Verbindung from Parkplatz with "Stufenfreier Zugang" = Ja). To indicate starting point relevant for AccessibilityAssessments of Quays etc. |
@@ -223,11 +228,26 @@ Such information can be encoded using `SitePathLink`s and `PathJunction`s that d
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <StopPlaceEntrance id="ch:1:entrance:7000:1" version="1">
+  <privateCodes>
+    <PrivateCode type="sloid">ch:1:sloid:7000:1
+      <!-- Mandatory if a SLOID exists. -->
+    </PrivateCode>
+  </privateCodes>
   <Name>Haupteingang West
     <!-- Will be exported from ATLAS for ERA TSI PRM (Referenzpunkt - "Bezeichnung"). -->
   </Name>
+  <Description>Zugang zu Tram und Bus.
+    <!-- Will be exported from ATLAS for ERA TSI PRM (Referenzpunkt - "Hinweise zum Referenzpunkt"). -->
+  </Description>
+  <Centroid>
+    <!-- Will be exported from ATLAS for ERA TSI PRM. -->
+    <Location>
+      <Longitude>7.4400</Longitude>
+      <Latitude>46.9485</Latitude>
+    </Location>
+  </Centroid>
   <AccessibilityAssessment id="generated-2" version="1">
-    <!-- Accessibility. See the element's table for all details. -->
+    <!-- Accessibility. -->
     <MobilityImpairedAccess>true</MobilityImpairedAccess>
     <limitations>
       <AccessibilityLimitation>
@@ -276,6 +296,9 @@ Such information can be encoded using `SitePathLink`s and `PathJunction`s that d
 | + | [SiteFacilitySet](./tables/SiteFacilitySet.md) | expected | 0..* | SiteFacilitySetStructure | Set of enumerated FACILITY values that are relevant to a SITE (names based on TPEG classifications, augmented with UIC etc.). | In particular for accessibility information. |
 |  | levels | expected | 0..1 | levels_RelStructure | LEVELs found within SITe. | Mandatory if the StopPlace has more than one level. |
 | + | Level | expected | 0..* | Level_VersionStructure | Level of a Building or SITE. | Mandatory if the StopPlace has more than one level. |
+| ++ | Name | mandatory | 0..1 | MultilingualString | Name of LEVEL. |  |
+| +++ | @lang | mandatory | 1..1 | xsd:string | Attribute lang | |
+| ++ | PublicCode | mandatory | 0..1 | PublicCodeStructure | Public code for LEVEL. |  |
 |  | entrances | optional | 0..1 | siteEntrances_RelStructure | ENTRANCEs to SPACE. | Reference points that will be exported from ATLAS for ERA TSI PRM. |
 | + | [StopPlaceEntrance](./tables/StopPlaceEntrance.md) | mandatory | 0..* | StopPlaceEntrance_VersionStructure | Passenger Entrance to a STOP PLACE. | Currently only the sloid is known, coordinates planned for 2027. From this point all references to accessibility are made in Switzerland. |
 |  | placeEquipments | optional | 0..1 | equipments_RelStructure | Items of EQUIPMENT that may be located in an EQUIPMENT PLACE. | Used in exports for all TSI PRM relevant equipments. Especially in the data transmissions for rail to ERA. We only have Equipments and no EquipmentPlaces. |
@@ -292,7 +315,8 @@ Such information can be encoded using `SitePathLink`s and `PathJunction`s that d
 | ++ | Hoist | expected | 0..1 | boolean | VEHICLE has a hoist or lift for wheelchairs. | Will be exported from ATLAS for ERA TSI PRM (Haltekante - "Hilfsmittel für Rollstuhl"). May not be set to true for the StopPlace if there is a Quay unaccessible by wheelchair. |
 | ++ | Ramp | expected | 0..1 | boolean | Whether a ramp may be used to access VEHICLE. | Will be exported from ATLAS for ERA TSI PRM (Haltekante - "Hilfsmittel für Rollstuhl"). May not be set to true for the StopPlace if there is a Quay unaccessible by wheelchair. |
 | + | SanitaryEquipment | optional | 0..* | unknown |  |  |
-| ++ | Name | optional | 0..1 | MultilingualString | Name of EQUIPMENT. |  |
+| ++ | Name | optional | 0..1 | MultilingualString | Name of EQUIPMENT. | Will be exported from ATLAS for ERA TSI PRM (Toilette - "Bezeichnung"). |
+| ++ | Note | optional | 0..1 | MultilingualString | Further description or other comment for internal use by OPERATOR. | Will be exported from ATLAS for ERA TSI PRM (Toilette - "Zusätzliche Informationen"). |
 | ++ | [AccessibilityAssessment](./tables/AccessibilityAssessment.md) | optional | 0..1 | AccessibilityAssessment_VersionedChildStructure |  |  |
 | ++ | SanitaryFacilityList | mandatory | 0..1 | SanitaryFacilityListOfEnumerations |  | Will be exported from ATLAS for ERA TSI PRM (Toiletten - "Rollstuhlgängige Toilette). Presence or absence of `wheelchairAccessToilet toilet`. Mirrored in SiteFacilitySet - SanitaryFacilityList. |
 | ++ | ToiletsType | optional | 0..1 | ToiletsTypeEnumeration | Indicates the position of using the toilet. | Allowed values: `seated urinal seatedAndUrinal squat`. |
@@ -370,8 +394,13 @@ Such information can be encoded using `SitePathLink`s and `PathJunction`s that d
     <!-- Mandatory if the StopPlace has more than one level. -->
     <Level id="ch:1:level:162:164789:0" version="1">
       <!-- Mandatory if the StopPlace has more than one level. -->
+      <Name lang="de">Erdgeschoss</Name>
+      <PublicCode>0</PublicCode>
     </Level>
-    <Level id="ch:1:level:162:164789:-1" version="1"/>
+    <Level id="ch:1:level:162:164789:-1" version="1">
+      <Name lang="de">Unterführung</Name>
+      <PublicCode>-1</PublicCode>
+    </Level>
   </levels>
   <entrances>
     <!-- Reference points that will be exported from ATLAS for ERA TSI PRM. -->
@@ -437,7 +466,12 @@ Such information can be encoded using `SitePathLink`s and `PathJunction`s that d
       </Ramp>
     </AccessVehicleEquipment>
     <SanitaryEquipment id="ch:1:sloid:171:51406" version="1">
-      <Name>Toilette</Name>
+      <Name>Toilette
+        <!-- Will be exported from ATLAS for ERA TSI PRM (Toilette - "Bezeichnung"). -->
+      </Name>
+      <Note>5 Münztoiletten
+        <!-- Will be exported from ATLAS for ERA TSI PRM (Toilette - "Zusätzliche Informationen"). -->
+      </Note>
       <AccessibilityAssessment id="ch:1:sloid:171:51406:aa" version="1">
         <MobilityImpairedAccess>false</MobilityImpairedAccess>
         <limitations>
@@ -736,6 +770,7 @@ Accessiblity information attached to a `StopPlace` and `Quay` in particular.
 |  | AccessibilityToolList | optional | 0..1 | AccessibilityToolListOfEnumerations | List of TYPEs of ACCESSIBILITY TOOLs. | NOT USED. Presence or absence of the following facility may be signalled; absence of the item means absence of the facility (if the element is present): `wheelchair` - wheelchairs available for passenger use. |
 |  | MedicalFacilityList | optional | 0..1 | MedicalFacilityListOfEnumerations | List of MEDICAL FACILITies. | NOT USED. Presence or absence of the following facilitiy should be signalled: `defibrillator`. |
 |  | MobilityFacilityList | expected | 0..1 | MobilityFacilityListOfEnumerations | List of MOBILITY FACILITies. | Will be exported from ATLAS for ERA TSI PRM (`suitableForWheelchair`: Autonome Benutzbarkeit - "Voraussetzungen erfüllt"; `boardingAssistance`: AutonomeBenutzbarkeit - "Hilfestellung durch Personal"; `stepFreeAccess`: Haltekante - "Niveaugleicher Einstieg";`tactilePlatformEdges`: Haltekante - "Taktil-visuelle Markierung Perronfläche"). Additional allowed value if no data in ATLAS: `unknown`. NOT USED: `lowFloor suitableForPushchair tactileGuidingStrips onboardAssistance unaccompaniedMinorAssistance raisedKerb`. |
+|  | PassengerInformationEquipmentList | expected | 0..1 | PassengerInformationEquipmentListOfEnumerations | List of PASSENGER INFORMATION Equipments. | Will be exported from ATLAS for ERA TSI PRM (`realTimeDepartures` and `realTimeDisruptions`: set if Kundeninformation - "dynamisch/optisch". |
 |  | SanitaryFacilityList | expected | 0..1 | SanitaryFacilityListOfEnumerations | List of SANITARY FACILITies. | Will be exported from ATLAS for ERA TSI PRM (Toiletten - "Rollstuhlgängige Toilette). Presence or absence of `wheelchairAccessToilet toilet`. NOT USED: `wheelchairBabyChange babyChange shower`. |
 |  | TicketingFacilityList | expected | 0..1 | TicketingFacilityListOfEnumerations | List of TICKETING FACILITies. | Will be exported from ATLAS for ERA TSI PRM (Billettautomat - "Billettautomat vorhanden", and Schalter present, respectively). Presence or absence of the following facilities should be signalled: `unknown ticketMachines ticketOffice`. NOT USED: `mobileTicketing`. |
 |  | TicketingServiceFacilityList | optional | 0..1 | TicketingServiceFacilityListOfEnumerations | List of TICKETING SERVICE FACILITies, e.g. purchase, collection. top up. |  |
@@ -785,6 +820,9 @@ Accessiblity information attached to a `StopPlace` and `Quay` in particular.
   <MobilityFacilityList>
     <!-- Will be exported from ATLAS for ERA TSI PRM (`suitableForWheelchair`: Autonome Benutzbarkeit - "Voraussetzungen erfüllt"; `boardingAssistance`: AutonomeBenutzbarkeit - "Hilfestellung durch Personal"; `stepFreeAccess`: Haltekante - "Niveaugleicher Einstieg";`tactilePlatformEdges`: Haltekante - "Taktil-visuelle Markierung Perronfläche"). Additional allowed value if no data in ATLAS: `unknown`. NOT USED: `lowFloor suitableForPushchair tactileGuidingStrips onboardAssistance unaccompaniedMinorAssistance raisedKerb`. -->
   </MobilityFacilityList>
+  <PassengerInformationEquipmentList>realTimeDepartures realTimeDisruptions
+    <!-- Will be exported from ATLAS for ERA TSI PRM (`realTimeDepartures` and `realTimeDisruptions`: set if Kundeninformation - "dynamisch/optisch". -->
+  </PassengerInformationEquipmentList>
   <SanitaryFacilityList>toilet wheelchairAccessToilet
     <!-- Will be exported from ATLAS for ERA TSI PRM (Toiletten - "Rollstuhlgängige Toilette). Presence or absence of `wheelchairAccessToilet toilet`. NOT USED: `wheelchairBabyChange babyChange shower`. -->
   </SanitaryFacilityList>

@@ -115,20 +115,28 @@
 							</TopographicPlaceRef>
 							<Locale>
 								<!-- ch-usage: optional -->
-								<TimeZone><!-- ch-usage: optional --><!-- ch-note: Must be present, when not in DefaultTimeZone. -->Europe/Zurich</TimeZone>
+								<TimeZone><!-- ch-usage: optional --><!-- ch-note: Must be present if not in DefaultTimeZone. -->Europe/Zurich</TimeZone>
 							</Locale>
 							<levels>
 								<!-- ch-usage: expected -->
 								<!-- ch-note: Mandatory if the StopPlace has more than one level. -->
-								<Level id="ch:1:level:162:164789:0" version="1"><!-- ch-usage: expected --><!-- ch-note: Mandatory if the StopPlace has more than one level. --></Level>
-								<Level id="ch:1:level:162:164789:-1" version="1"/>
+								<Level id="ch:1:level:162:164789:0" version="1">
+									<!-- ch-usage: expected -->
+									<!-- ch-note: Mandatory if the StopPlace has more than one level. -->
+									<Name lang="de"><!-- ch-usage: mandatory -->Erdgeschoss</Name>
+									<PublicCode><!-- ch-usage: mandatory -->0</PublicCode>
+								</Level>
+								<Level id="ch:1:level:162:164789:-1" version="1">
+									<Name lang="de">Unterführung</Name>
+									<PublicCode>-1</PublicCode>
+								</Level>
 							 </levels>
 							<entrances>
 								<!-- ch-usage: optional -->
 								<!-- ch-note: We currently use this for the reference point that each Swiss stop uses. Unfortunately it currently has no Centroid and coordinates -->
 								<StopPlaceEntrance id="ch:1:sloid:162:164789" version="1">
 									<!-- ch-usage: mandatory -->
-									<!-- ch-note:  Currently only the sloid is known. From this point all references to accessibility are made in Switzerland -->
+									<!-- ch-note:  Currently only the SLOID is known. From this point all references to accessibility are made in Switzerland -->
 									<!-- ch-see -->
 									<Name><!-- ch-usage: optional -->Point of reference.</Name>
 								</StopPlaceEntrance>
@@ -164,7 +172,8 @@
 								</AccessVehicleEquipment>
 								<SanitaryEquipment id="ch:1:sloid:171:51406" version="1">
 									<!-- ch-usage: optional -->
-									<Name><!-- ch-usage: optional -->Toilette</Name>
+									<Name><!-- ch-usage: optional --><!-- ch-note: Will be exported from ATLAS for ERA TSI PRM (Toilette - "Bezeichnung"). -->Toilette</Name>
+									<Note><!-- ch-usage: optional --><!-- ch-note: Will be exported from ATLAS for ERA TSI PRM (Toilette - "Zusätzliche Informationen"). -->5 Münztoiletten</Note>
 									<AccessibilityAssessment id="ch:1:sloid:171:51406:aa" version="1">
 										<!-- ch-usage: optional -->
 										<!-- ch-see -->

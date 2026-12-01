@@ -3140,7 +3140,7 @@ same document.</li>
       <td>0..1</td>
       <td>normalizedString</td>
       <td>Timezone name at LOCALE.</td>
-      <td>Must be present, when not in DefaultTimeZone.</td>
+      <td>Must be present if not in DefaultTimeZone.</td>
     </tr>
     <tr>
       <td> </td>
@@ -3161,6 +3161,33 @@ same document.</li>
       <td>Mandatory if the StopPlace has more than one level.</td>
     </tr>
     <tr>
+      <td>++</td>
+      <td>Name</td>
+      <td>mandatory</td>
+      <td>0..1</td>
+      <td>MultilingualString</td>
+      <td>Name of LEVEL.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>+++</td>
+      <td>@lang</td>
+      <td>mandatory</td>
+      <td>1..1</td>
+      <td>xsd:string</td>
+      <td>Attribute lang</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>++</td>
+      <td>PublicCode</td>
+      <td>mandatory</td>
+      <td>0..1</td>
+      <td>PublicCodeStructure</td>
+      <td>Public code for LEVEL.</td>
+      <td> </td>
+    </tr>
+    <tr>
       <td> </td>
       <td>entrances</td>
       <td>optional</td>
@@ -3176,7 +3203,7 @@ same document.</li>
       <td>0..*</td>
       <td>StopPlaceEntrance_VersionStructure</td>
       <td>Passenger Entrance to a STOP PLACE.</td>
-      <td>Currently only the sloid is known. From this point all references to accessibility are made in Switzerland</td>
+      <td>Currently only the SLOID is known. From this point all references to accessibility are made in Switzerland</td>
     </tr>
     <tr>
       <td> </td>
@@ -3311,7 +3338,16 @@ same document.</li>
       <td>0..1</td>
       <td>MultilingualString</td>
       <td>Name of EQUIPMENT.</td>
-      <td> </td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (Toilette - “Bezeichnung”).</td>
+    </tr>
+    <tr>
+      <td>++</td>
+      <td>Note</td>
+      <td>optional</td>
+      <td>0..1</td>
+      <td>MultilingualString</td>
+      <td>Further description or other comment for internal use by OPERATOR.</td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (Toilette - “Zusätzliche Informationen”).</td>
     </tr>
     <tr>
       <td>++</td>
@@ -3728,6 +3764,33 @@ same document.</li>
     </tr>
     <tr>
       <td>++</td>
+      <td>privateCodes</td>
+      <td>expected</td>
+      <td>1..1</td>
+      <td>PrivateCodesStructure</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>+++</td>
+      <td>PrivateCode</td>
+      <td>expected</td>
+      <td>0..*</td>
+      <td>PrivateCodeStructure</td>
+      <td> </td>
+      <td>Mandatory if a SLOID exists.</td>
+    </tr>
+    <tr>
+      <td>++++</td>
+      <td>@type</td>
+      <td>mandatory</td>
+      <td>1..1</td>
+      <td>xsd:string</td>
+      <td>Attribute type</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>++</td>
       <td>Name</td>
       <td>optional</td>
       <td>0..1</td>
@@ -3787,7 +3850,7 @@ same document.</li>
       <td>0..1</td>
       <td>ParkingUserListOfEnumerations</td>
       <td>Type of users: disabled, all etc.</td>
-      <td> </td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (<code class="language-plaintext highlighter-rouge">all</code>: Parkplatz - “Parkplätze”; <code class="language-plaintext highlighter-rouge">registeredDisabled</code>: Parkplatz - “Parkplätze für Gehbehinderte”).</td>
     </tr>
     <tr>
       <td> </td>
