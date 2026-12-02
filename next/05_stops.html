@@ -228,6 +228,7 @@
   <li><a href="#assistanceservice">AssistanceService</a></li>
   <li><a href="#assistancebookingservice">AssistanceBookingService</a></li>
   <li><a href="#sitefacilityset">SiteFacilitySet</a></li>
+  <li><a href="#parking">Parking</a></li>
 </ul>
 
 <h2 id="siteframe">SiteFrame</h2>
@@ -381,102 +382,12 @@
     </tr>
     <tr>
       <td>+</td>
-      <td>Parking</td>
+      <td><a href="/netexRealisationGuideSwitzerland/next/tables/Parking.html">Parking</a></td>
       <td>optional</td>
       <td>0..*</td>
       <td>Parking_VersionStructure</td>
       <td>A named place where Parking may be accessed. May be a building complex (e.g. a station) or an on-street location.</td>
       <td>Currently only very minimal as we don’t have more information (e.g. no coordinates).</td>
-    </tr>
-    <tr>
-      <td>++</td>
-      <td>privateCodes</td>
-      <td>expected</td>
-      <td>1..1</td>
-      <td>PrivateCodesStructure</td>
-      <td> </td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td>+++</td>
-      <td>PrivateCode</td>
-      <td>expected</td>
-      <td>0..*</td>
-      <td>PrivateCodeStructure</td>
-      <td> </td>
-      <td>Mandatory if a SLOID exists.</td>
-    </tr>
-    <tr>
-      <td>++++</td>
-      <td>@type</td>
-      <td>mandatory</td>
-      <td>1..1</td>
-      <td>xsd:string</td>
-      <td>Attribute type</td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td>++</td>
-      <td>Name</td>
-      <td>optional</td>
-      <td>0..1</td>
-      <td>MultilingualString</td>
-      <td>Name of PARKING PROPERTIes.+V1.2.2</td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td>++</td>
-      <td>ParentSiteRef</td>
-      <td>mandatory</td>
-      <td>0..1</td>
-      <td>SiteRefStructure</td>
-      <td> </td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td>++</td>
-      <td>parkingAreas</td>
-      <td>optional</td>
-      <td>0..1</td>
-      <td>parkingAreas_RelStructure</td>
-      <td>PARKING AREAs within PARKING.</td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td>+++</td>
-      <td>ParkingArea</td>
-      <td>optional</td>
-      <td>0..*</td>
-      <td>ParkingArea_VersionStructure</td>
-      <td>Area within a PARKING.</td>
-      <td>Used to tell there is parking for handicapped people</td>
-    </tr>
-    <tr>
-      <td>++++</td>
-      <td>parkingProperties</td>
-      <td>optional</td>
-      <td>1..1</td>
-      <td>parkingProperties_RelStructure</td>
-      <td>Properties of PARKING AREA</td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td>+++++</td>
-      <td>ParkingProperties</td>
-      <td>optional</td>
-      <td>1..*</td>
-      <td>ParkingProperties_VersionedChildStructure</td>
-      <td>Properties of a PARKING.</td>
-      <td> </td>
-    </tr>
-    <tr>
-      <td>++++++</td>
-      <td>ParkingUserTypes</td>
-      <td>optional</td>
-      <td>0..1</td>
-      <td>ParkingUserListOfEnumerations</td>
-      <td>Type of users: disabled, all etc.</td>
-      <td>Will be exported from ATLAS for ERA TSI PRM (<code class="language-plaintext highlighter-rouge">all</code>: Parkplatz - “Parkplätze”; <code class="language-plaintext highlighter-rouge">registeredDisabled</code>: Parkplatz - “Parkplätze für Gehbehinderte”).</td>
     </tr>
     <tr>
       <td> </td>
@@ -525,20 +436,15 @@
     <span class="nt">&lt;Parking</span> <span class="na">id=</span><span class="s">"ch:1:sloid:169:943587"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
       <span class="c">&lt;!-- Currently only very minimal as we don't have more information (e.g. no coordinates). --&gt;</span>
       <span class="nt">&lt;privateCodes&gt;</span>
-        <span class="nt">&lt;PrivateCode</span> <span class="na">type=</span><span class="s">"sloid"</span><span class="nt">&gt;</span>ch:1:sloid:169:943587
-          <span class="c">&lt;!-- Mandatory if a SLOID exists. --&gt;</span>
-        <span class="nt">&lt;/PrivateCode&gt;</span>
+        <span class="nt">&lt;PrivateCode</span> <span class="na">type=</span><span class="s">"sloid"</span><span class="nt">&gt;</span>ch:1:sloid:169:943587<span class="nt">&lt;/PrivateCode&gt;</span>
       <span class="nt">&lt;/privateCodes&gt;</span>
       <span class="nt">&lt;Name&gt;</span>Places de stationnement<span class="nt">&lt;/Name&gt;</span>
       <span class="nt">&lt;ParentSiteRef</span> <span class="na">ref=</span><span class="s">"ch:1:sloid:169"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
       <span class="nt">&lt;parkingAreas&gt;</span>
         <span class="nt">&lt;ParkingArea</span> <span class="na">id=</span><span class="s">"ch:1:sloid:169:943587:parkingArea"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
-          <span class="c">&lt;!-- Used to tell there is parking for handicapped people --&gt;</span>
           <span class="nt">&lt;parkingProperties&gt;</span>
             <span class="nt">&lt;ParkingProperties</span> <span class="na">id=</span><span class="s">"ch:1:sloid:169:943587:parkingArea:parkingProperties"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
-              <span class="nt">&lt;ParkingUserTypes&gt;</span>all registeredDisabled
-                <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (`all`: Parkplatz - "Parkplätze"; `registeredDisabled`: Parkplatz - "Parkplätze für Gehbehinderte"). --&gt;</span>
-              <span class="nt">&lt;/ParkingUserTypes&gt;</span>
+              <span class="nt">&lt;ParkingUserTypes&gt;</span>all registeredDisabled<span class="nt">&lt;/ParkingUserTypes&gt;</span>
             <span class="nt">&lt;/ParkingProperties&gt;</span>
           <span class="nt">&lt;/parkingProperties&gt;</span>
         <span class="nt">&lt;/ParkingArea&gt;</span>
@@ -2797,6 +2703,173 @@ The booking / contact information can be found in the accompanying <code class="
 </code></pre></div></div>
 
 <p><em>→ <a href="/netexRealisationGuideSwitzerland/next/templates/SiteFacilitySet.xml">Template</a></em></p>
+
+<h2 id="parking">Parking</h2>
+<p><em>→ <a href="/netexRealisationGuideSwitzerland/next/A4_annex_glossary.html#Parking">Glossary definition</a></em></p>
+
+<h3 id="purpose-10">Purpose</h3>
+<p>A parking facility associated with public transport - such as a park-and-ride lot, bike parking, or car park at a station.</p>
+
+<h3 id="table-10">Table</h3>
+
+<p>Currently only very minimal as we don’t have more information (e.g. no coordinates).</p>
+
+<p><em>Table: Parking</em></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Sub</th>
+      <th>Element</th>
+      <th>Usage</th>
+      <th>Card</th>
+      <th>Type</th>
+      <th>Description</th>
+      <th>Note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td> </td>
+      <td>@id</td>
+      <td>mandatory</td>
+      <td>1..1</td>
+      <td>xsd:string</td>
+      <td>Attribute id</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>@version</td>
+      <td>mandatory</td>
+      <td>1..1</td>
+      <td>xsd:string</td>
+      <td>Attribute version</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>privateCodes</td>
+      <td>expected</td>
+      <td>1..1</td>
+      <td>PrivateCodesStructure</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>+</td>
+      <td>PrivateCode</td>
+      <td>expected</td>
+      <td>0..*</td>
+      <td>PrivateCodeStructure</td>
+      <td> </td>
+      <td>SLOID, mandatory if a SLOID exists.</td>
+    </tr>
+    <tr>
+      <td>++</td>
+      <td>@type</td>
+      <td>mandatory</td>
+      <td>1..1</td>
+      <td>xsd:string</td>
+      <td>Attribute type</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>Name</td>
+      <td>optional</td>
+      <td>0..1</td>
+      <td>MultilingualString</td>
+      <td>Name of PARKING PROPERTIes.+V1.2.2</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>ParentSiteRef</td>
+      <td>mandatory</td>
+      <td>0..1</td>
+      <td>SiteRefStructure</td>
+      <td> </td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td> </td>
+      <td>parkingAreas</td>
+      <td>optional</td>
+      <td>0..1</td>
+      <td>parkingAreas_RelStructure</td>
+      <td>PARKING AREAs within PARKING.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>+</td>
+      <td>ParkingArea</td>
+      <td>optional</td>
+      <td>0..*</td>
+      <td>ParkingArea_VersionStructure</td>
+      <td>Area within a PARKING.</td>
+      <td>Used to tell there is parking for handicapped people</td>
+    </tr>
+    <tr>
+      <td>++</td>
+      <td>parkingProperties</td>
+      <td>optional</td>
+      <td>1..1</td>
+      <td>parkingProperties_RelStructure</td>
+      <td>Properties of PARKING AREA</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>+++</td>
+      <td>ParkingProperties</td>
+      <td>optional</td>
+      <td>1..*</td>
+      <td>ParkingProperties_VersionedChildStructure</td>
+      <td>Properties of a PARKING.</td>
+      <td> </td>
+    </tr>
+    <tr>
+      <td>++++</td>
+      <td>ParkingUserTypes</td>
+      <td>optional</td>
+      <td>0..1</td>
+      <td>ParkingUserListOfEnumerations</td>
+      <td>Type of users: disabled, all etc.</td>
+      <td>Will be exported from ATLAS for ERA TSI PRM (<code class="language-plaintext highlighter-rouge">all</code>: Parkplatz - “Parkplätze”; <code class="language-plaintext highlighter-rouge">registeredDisabled</code>: Parkplatz - “Parkplätze für Gehbehinderte”).</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><em>→ <a href="../xcore/netex/elements/Parking.html">General NeTEx definition </a></em></p>
+
+<h3 id="example-10">Example</h3>
+
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="cp">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="nt">&lt;Parking</span> <span class="na">id=</span><span class="s">"ch:1:sloid:169:943587"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+  <span class="c">&lt;!-- Currently only very minimal as we don't have more information (e.g. no coordinates). --&gt;</span>
+  <span class="nt">&lt;privateCodes&gt;</span>
+    <span class="nt">&lt;PrivateCode</span> <span class="na">type=</span><span class="s">"sloid"</span><span class="nt">&gt;</span>ch:1:sloid:169:943587
+      <span class="c">&lt;!-- SLOID, mandatory if a SLOID exists. --&gt;</span>
+    <span class="nt">&lt;/PrivateCode&gt;</span>
+  <span class="nt">&lt;/privateCodes&gt;</span>
+  <span class="nt">&lt;Name&gt;</span>Places de stationnement<span class="nt">&lt;/Name&gt;</span>
+  <span class="nt">&lt;ParentSiteRef</span> <span class="na">ref=</span><span class="s">"ch:1:sloid:169"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">/&gt;</span>
+  <span class="nt">&lt;parkingAreas&gt;</span>
+    <span class="nt">&lt;ParkingArea</span> <span class="na">id=</span><span class="s">"ch:1:sloid:169:943587:parkingArea"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+      <span class="c">&lt;!-- Used to tell there is parking for handicapped people --&gt;</span>
+      <span class="nt">&lt;parkingProperties&gt;</span>
+        <span class="nt">&lt;ParkingProperties</span> <span class="na">id=</span><span class="s">"ch:1:sloid:169:943587:parkingArea:parkingProperties"</span> <span class="na">version=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+          <span class="nt">&lt;ParkingUserTypes&gt;</span>all registeredDisabled
+            <span class="c">&lt;!-- Will be exported from ATLAS for ERA TSI PRM (`all`: Parkplatz - "Parkplätze"; `registeredDisabled`: Parkplatz - "Parkplätze für Gehbehinderte"). --&gt;</span>
+          <span class="nt">&lt;/ParkingUserTypes&gt;</span>
+        <span class="nt">&lt;/ParkingProperties&gt;</span>
+      <span class="nt">&lt;/parkingProperties&gt;</span>
+    <span class="nt">&lt;/ParkingArea&gt;</span>
+  <span class="nt">&lt;/parkingAreas&gt;</span>
+<span class="nt">&lt;/Parking&gt;</span>
+</code></pre></div></div>
+
+<p><em>→ <a href="/netexRealisationGuideSwitzerland/next/templates/Parking.xml">Template</a></em></p>
 
     </main>
   </div>
