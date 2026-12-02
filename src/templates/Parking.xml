@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PublicationDelivery xmlns="http://www.netex.org.uk/netex" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.1" xsi:schemaLocation="http://www.netex.org.uk/netex ../../xsd/xsd/NeTEx_publication.xsd">
+	<PublicationTimestamp>2026-03-30T12:00:00</PublicationTimestamp>
+	<ParticipantRef>SKI-Template</ParticipantRef>
+	<dataObjects>
+		<CompositeFrame id="ch:1:CompositeFrame" version="1">
+			<FrameDefaults/>
+			<frames>
+				<ResourceFrame id="ch:1:ResourceFrame" version="1"/>
+				<SiteFrame id="ch:1:SiteFrame" version="1">
+					<topographicPlaces>
+						<TopographicPlace id="ch:1:TopoGraphicPlace:CH-BE" version="1">
+							<Descriptor>
+								<Name>Bern</Name>
+							</Descriptor>
+						</TopographicPlace>
+					</topographicPlaces>
+					<addresses>
+						<!-- ch-usage: forbidden -->
+						<PostalAddress id="address1" version="1"/>
+					</addresses>
+					<accesses>
+						<!-- ch-usage: forbidden -->
+						<Access id="access1" version="1">
+							<From/>
+							<To/>
+						</Access>
+					</accesses>
+					<stopPlaces>
+						<StopPlace id="ch:1:sloid:7000" version="1">
+						</StopPlace>
+					</stopPlaces>
+					<flexibleStopPlaces>
+						<FlexibleStopPlace id="ch:1:FlexibleStopPlace:myBuxi_Gotthardregion" version="1">
+						</FlexibleStopPlace>
+					</flexibleStopPlaces>
+					<taxiRanks>
+						<TaxiRank id="ch:1:willbedefined" version="1">
+							<PersonCapacity>2</PersonCapacity>
+						</TaxiRank>
+					</taxiRanks>
+					<parkings>
+						<Parking id="ch:1:sloid:169:943587" version="1">
+							<!-- ch-root -->
+							<!-- ch-usage: expected -->
+							<!-- ch-attrs: id version -->
+							<!-- ch-note: Currently only very minimal as we don't have more information (e.g. no coordinates). -->
+							<privateCodes>
+								<!-- ch-usage: expected -->
+								<PrivateCode type="sloid">
+									<!-- ch-usage: expected -->
+									<!-- ch-attrs: type -->
+									<!-- ch-note: SLOID, mandatory if a SLOID exists. -->
+									ch:1:sloid:169:943587
+								</PrivateCode>
+							</privateCodes>
+							<Name><!-- ch-usage: optional -->Places de stationnement</Name>
+							<ParentSiteRef ref="ch:1:sloid:169" version="1">
+								<!-- ch-usage: mandatory -->
+							</ParentSiteRef>
+							<parkingAreas>
+								<!-- ch-usage: optional -->
+								<ParkingArea id="ch:1:sloid:169:943587:parkingArea" version="1">
+									<!-- ch-usage: optional -->
+									<!-- ch-note: Used to tell there is parking for handicapped people -->
+									<parkingProperties>
+										<!-- ch-usage: optional -->
+										<ParkingProperties id="ch:1:sloid:169:943587:parkingArea:parkingProperties" version="1">
+											<!-- ch-usage: optional -->
+											<ParkingUserTypes><!-- ch-usage: optional --><!-- ch-note: Will be exported from ATLAS for ERA TSI PRM (`all`: Parkplatz - "Parkplätze"; `registeredDisabled`: Parkplatz - "Parkplätze für Gehbehinderte"). -->all registeredDisabled</ParkingUserTypes>
+										</ParkingProperties>
+									</parkingProperties>
+								</ParkingArea>
+							</parkingAreas>
+						</Parking>
+					</parkings>
+					<navigationPaths>
+						<SiteNavigationPath id="notUsed" version="1"/>
+					</navigationPaths>
+					<pointOfInterestClassifications>
+						<PointOfInterestClassification id="notUsed" version="1"/>
+					</pointOfInterestClassifications>
+					<pointOfInterestClassificationHierarchies>
+						<PointOfInterestClassificationHierarchy id="notUsed" version="1"/>
+					</pointOfInterestClassificationHierarchies>
+					<tariffZones>
+						<!-- ch-usage: forbidden -->
+						<TariffZone id="notUsed" version="1"/>
+					</tariffZones>
+					<siteFacilitySets>
+						<SiteFacilitySet id="generated" version="1">
+						</SiteFacilitySet>
+					</siteFacilitySets>
+				</SiteFrame>
+			</frames>
+		</CompositeFrame>
+	</dataObjects>
+</PublicationDelivery>

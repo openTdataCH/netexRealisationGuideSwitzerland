@@ -15,6 +15,7 @@ In this chapter:
 - [AssistanceService](#assistanceservice)
 - [AssistanceBookingService](#assistancebookingservice)
 - [SiteFacilitySet](#sitefacilityset)
+- [Parking](#parking)
 
 ## SiteFrame
 *→ [Glossary definition](A4_annex_glossary.md#siteframe)*
@@ -361,6 +362,27 @@ Accessiblity information attached to a `StopPlace` and `Quay` in particular.
 - [Example snippet](../site/xml-snippets/SiteFacilitySet.xml)
 
 *→ [Template](./templates/SiteFacilitySet.xml)*
+
+
+
+
+
+## Parking
+*→ [Glossary definition](A4_annex_glossary.md#Parking)* 
+
+### Purpose
+A parking facility associated with public transport - such as a park-and-ride lot, bike parking, or car park at a station.
+
+
+### Table
+- [Swiss profile NeTEx definition](../site/tables/Parking.md)
+
+*→ [General NeTEx definition ](../xcore/netex/elements/Parking.html)*
+
+### Example
+- [Example snippet](../site/xml-snippets/Parking.xml)
+
+*→ [Template](./templates/Parking.xml)*
 
 
 
