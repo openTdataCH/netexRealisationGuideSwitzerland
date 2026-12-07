@@ -184,8 +184,8 @@ Showing the destination of a `ServiceJourney`. The text shown on the front or si
 `DestinationDisplay` is a standalone, reusable object — defined once in the `ServiceFrame` and referenced from wherever the destination text is needed. This is preferred over an inline `Destination/Name` on `ServiceJourney`, for several reasons:
 - An inline `Name` on `Destination` duplicates the display text (once in `Name`, once in the referenced `DestinationDisplay`) and can become inconsistent between the two.
 - `DestinationDisplay` is reusable across arbitrarily many journeys, instead of repeating the text per journey.
-- Only `DestinationDisplay` offers the complete set of display attributes: `FrontText`, `SideText`, `ShortName`, `vias`, and language variants — `Destination` only knows a single `Name`.
 - `DestinationDisplay` can additionally be set directly on `StopPointInJourneyPattern`, allowing the displayed destination to change at individual stops (e.g. for through-services / Durchbindung). This is not possible with `Destination` at the journey level.
+- As a future option `DestinationDisplay` allows for the complete set of display attributes: `FrontText`, `SideText`, `ShortName`, `vias`, and language variants — `Destination` only knows a single `Name`. Currently we only use `Name`.
 
 ### Table
 - [Swiss profile NeTEx definition](../site/tables/DestinationDisplay.md)
