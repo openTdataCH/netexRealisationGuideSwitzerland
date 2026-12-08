@@ -348,7 +348,7 @@ See [TimeDemandType](#timedemandtype).
   needs to be added for that too.
 - Multiple visits of the same `ScheduledStopPoint` within a
   `ServiceJourneyPattern` are addressed with a `JourneyWaitTime` that has a 
-  `StopPointInServiceJourneyPatternRef` instead of a `ScheduledStopPointRef` like the regular ones.
+  `StopPointInJourneyPatternRef` instead of a `ScheduledStopPointRef` like the regular ones.
 - `@id` needs to be kept stable between exports.
 
 ## ServiceJourneyPattern
