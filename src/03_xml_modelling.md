@@ -168,7 +168,7 @@ TimingLink TL
    
   
 ```
-
+*A simple "diagram" describing where each element in a ServiceJourney resides "->" reference, "*" elements*
 
 
 ## Rules to Observe
