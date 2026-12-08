@@ -268,7 +268,7 @@ For all translations and other alternative texts use `MultilingualString`.
 #### Table
 - [Swiss profile NeTEx definition](../site/tables/AlternativeName.md)
 
-*→ [General NeTEx definition](../site/netex-html/AlternativeName.html)*
+*→ [General NeTEx definition](../xcore/netex/elements/AlternativeName.html)*
  
 #### Example
 - [XML Snippet](../site/xml-snippets/AlternativeName.xml)
@@ -321,7 +321,7 @@ Holds default values for certain basic parameters.
 #### Table
 - [Swiss profile NeTEx definition](../site/tables/FrameDefaults.md)
 
-*→ [General NeTEx definition](../site/netex-html/FrameDefaults.html)*
+*→ [General NeTEx definition](../xcore/netex/elements/FrameDefaults.html)*
 
 #### Example
 
