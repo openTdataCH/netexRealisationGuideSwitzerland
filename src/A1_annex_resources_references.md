@@ -79,7 +79,7 @@ https://github.com/hfjelstad/Profile_Documentation_v2/tree/slovenian-profile-ana
 
 - https://opentransportdata.swiss/de/cookbook/timetable-cookbook/netex/ (opentransportdata.swiss)
 - https://www.vdv.de/netex.aspx (vdv.de)
-- [Swiss Location Identification (SLOID) | öv-info.ch](https://www.oev-info.ch/de/datenmanagement/swiss-identification-public-transport-sid4pt/swiss-location-identification-sloid "https://www.oev-info.ch/de/datenmanagement/swiss-identification-public-transport-sid4pt/swiss-location-identification-sloid")
+- [Swiss Location Identification (SLOID) | öv-info.ch](https://www.oev-info.ch/de/datenmanagement/swiss-identification-public-transport-sid4pt/swiss-location-identification-sloid)
 
 
 ## Videos

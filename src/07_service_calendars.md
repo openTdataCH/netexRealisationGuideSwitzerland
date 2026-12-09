@@ -72,7 +72,7 @@ classDiagram
     ServiceCalendarFrame "1" o-- "0..*" AvailabilityCondition : contains
     ServiceCalendarFrame "1" o-- "0..*" DayType : contains
     ServiceCalendarFrame "1" o-- "0..*" DayTypeAssignment : contains
-    ServiceCalendarFrame "1" o-- "0..1*" ServiceCalendar : contains
+    ServiceCalendarFrame "1" o-- "0..1" ServiceCalendar : contains
     ServiceCalendarFrame "1" o-- "0..*" Timeband : contains
 
     %% Usage relations from external elements to AvailabilityCondition
@@ -87,6 +87,7 @@ classDiagram
 
 
 ```
+
 *Figure: Elements of ServiceCalendar and elements with AvailabilityCondition*
 
 #### Table
