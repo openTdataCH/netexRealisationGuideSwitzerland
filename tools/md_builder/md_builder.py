@@ -1532,7 +1532,11 @@ def parse_template_file(file_path, xsd_type_info):
 
             if element.get("ref"):
                 elem_key = f"{elem_key}_ref={element.get('ref')}"
-            elem_key = f"{elem_key}_L{level}"
+            # Include the full parent path so same-named children of different
+            # parents (e.g. Name under RhythmicalJourneyGroup vs HeadwayJourneyGroup)
+            # are not deduplicated against each other. Same-named siblings under
+            # the same parent share the same xml_path and are still deduplicated.
+            elem_key = f"{xml_path or ''}/{elem_key}_L{level}"
 
             if elem_key in processed_elements:
                 return
