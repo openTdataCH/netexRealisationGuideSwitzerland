@@ -7,7 +7,7 @@ NeTEx is a CEN Technical Specification (CEN/TS), published as a series reference
 ### Access to the Standards
 All norms and technical specifications can be purchased via VSS-Mobilityplattform. Search for "netex", "siri", "transmodel".
 
-https://www.mobilityplatform.ch
+[https://www.mobilityplatform.ch](https://www.mobilityplatform.ch)
 
 ### NeTEx
 - NeTEx-1:	DIN CEN TS16614-1 (2014). Public transport – Network and Timetable Exchange (NeTEx) – Part 1: Public transport network topology exchange format; English version EN 16614-1:2014
@@ -54,47 +54,46 @@ One additional part complements this series: Part 9 – Informative documentati
 
 ### Transmodel CEN
 
-https://transmodel-cen.eu/
+[https://transmodel-cen.eu](https://transmodel-cen.eu)
 
 ### GitHub
 
 Transmodel Ecosystem - umbrella organisation for all standards derived from Transmodel
-- https://github.com/TransmodelEcosystem
-- https://github.com/TransmodelEcosystem/NeTEx
+- [https://github.com/TransmodelEcosystem](https://github.com/TransmodelEcosystem)
+- [https://github.com/TransmodelEcosystem/NeTEx](https://github.com/TransmodelEcosystem/NeTEx)
 
 ## Other Profiles
 
 ### Nordic Profile
-https://entur.atlassian.net/wiki/spaces/PUBLIC/pages/728891481/Nordic%2BNeTEx%2BProfile
+[https://entur.atlassian.net/wiki/spaces/PUBLIC/pages/728891481/Nordic%2BNeTEx%2BProfile](https://entur.atlassian.net/wiki/spaces/PUBLIC/pages/728891481/Nordic%2BNeTEx%2BProfile)
 
 ### Profil France
-https://normes.transport.data.gouv.fr/
+[https://normes.transport.data.gouv.fr](https://normes.transport.data.gouv.fr)
 
 
 ### Slovenian Profile
-https://github.com/hfjelstad/Profile_Documentation_v2/tree/slovenian-profile-analysis
+[https://github.com/hfjelstad/Profile_Documentation_v2/tree/slovenian-profile-analysis](https://github.com/hfjelstad/Profile_Documentation_v2/tree/slovenian-profile-analysis)
 (under construction)
 
 ## Other Ressources
 
-- https://opentransportdata.swiss/de/cookbook/timetable-cookbook/netex/ (opentransportdata.swiss)
-- https://www.vdv.de/netex.aspx (vdv.de)
-- [Swiss Location Identification (SLOID) | öv-info.ch](https://www.oev-info.ch/de/datenmanagement/swiss-identification-public-transport-sid4pt/swiss-location-identification-sloid "https://www.oev-info.ch/de/datenmanagement/swiss-identification-public-transport-sid4pt/swiss-location-identification-sloid")
+- [https://opentransportdata.swiss/de/cookbook/timetable-cookbook/netex](https://opentransportdata.swiss/de/cookbook/timetable-cookbook/netex) (opentransportdata.swiss)
+- [https://www.vdv.de/netex.aspx](https://www.vdv.de/netex.aspx) (vdv.de)
+- [Swiss Location Identification (SLOID)](https://www.oev-info.ch/de/datenmanagement/swiss-identification-public-transport-sid4pt/swiss-location-identification-sloid) (öv-info.ch)
 
 
 ## Videos
 
 Videos for further insights. The following collection may serve as a starting point for exploring and discovering additional, more recent contributions.
 
-- https://youtu.be/k0DT4cB63DY (10 minute tutorial, ITxPT, 2023)
-- https://youtu.be/k0DT4cB63DY (NeTEx Overview, ITxPT, 2023)
-- https://youtu.be/HTv8Dkn5fv0 (NeTEx for Public Transport Operations, ITxPT, 2024)
-- https://youtu.be/xO3rwDM0Rxw (NeTEx EPIP Training, ITxPT, 2021)
-- https://youtu.be/k0DT4cB63DY (NeTEx Sprechstunde 1, SKI+, 2025)
-- https://youtu.be/cEaFNt37Hog (NeTEx Sprechstunde 2, SKI+, 2026)
-- https://youtu.be/hEvZBuy0hrQ (Vor- und Nachteile GTFS HRDF NeTEx, SKI+, 2025) 
-- https://youtu.be/Ov5dQYzEP1k (Badger NeTEx Tools, SKI+, 2025)
-- https://youtu.be/dGdtairJI6w (NeTEx Tutorial 1, openOV, 2023)
+- [https://youtu.be/k0DT4cB63DY](https://youtu.be/k0DT4cB63DY) (NeTEx Overview, 10 minute tutorial, ITxPT, 2023)
+- [https://youtu.be/HTv8Dkn5fv0](https://youtu.be/HTv8Dkn5fv0) (NeTEx for Public Transport Operations, ITxPT, 2024)
+- [https://youtu.be/xO3rwDM0Rxw](https://youtu.be/xO3rwDM0Rxw) (NeTEx EPIP Training, ITxPT, 2021)
+- [https://youtu.be/k0DT4cB63DY](https://youtu.be/k0DT4cB63DY) (NeTEx Sprechstunde 1, SKI+, 2025)
+- [https://youtu.be/cEaFNt37Hog](https://youtu.be/cEaFNt37Hog) (NeTEx Sprechstunde 2, SKI+, 2026)
+- [https://youtu.be/hEvZBuy0hrQ](https://youtu.be/hEvZBuy0hrQ) (Vor- und Nachteile GTFS HRDF NeTEx, SKI+, 2025) 
+- [https://youtu.be/Ov5dQYzEP1k](https://youtu.be/Ov5dQYzEP1k) (Badger NeTEx Tools, SKI+, 2025)
+- [https://youtu.be/dGdtairJI6w](https://youtu.be/dGdtairJI6w) (NeTEx Tutorial 1, openOV, 2023)
 
 
 
