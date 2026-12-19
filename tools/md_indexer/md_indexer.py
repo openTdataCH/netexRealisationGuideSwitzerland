@@ -149,17 +149,11 @@ def generate_index(
             # Build list of links
             links = []
 
-            # 1. Check if template exists and the corresponding site/tables file exists
+            # 1. Check if template exists; the md_builder then generates
+            #    site/tables/{term}.md, rendered by Jekyll as tables/{term}.html
             if check_template_exists(term, templates_folder):
-                # Check if the site/tables/{term}.md file would exist
-                tables_file = os.path.join(
-                    source_folder, "..", "tables", f"{term}.html"
-                )
-                # Normalize the path
-                tables_file = os.path.normpath(tables_file)
-                # For now, assume it exists if template exists
-                # (we can't check if it exists because it might be in a different location)
-                links.append(f"[{term}](site/tables/{term}.html)")
+                # The index lives at the site root; link relative to it (no "site/" prefix)
+                links.append(f"[{term}](./tables/{term}.html)")
 
             # 2. Add other references
             references = find_term_references(term, filtered_md_files, source_folder)

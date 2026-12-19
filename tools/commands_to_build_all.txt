@@ -20,8 +20,10 @@ python tools/schematron_builder/schematron_builder.py  -t src/templates/ch-profi
 python tools/schematron_builder/schematron_builder.py  -t src/templates/ch-profile_INTERCHANGE.xml -i src/templates/ -o site/schematron --include_rules general_rules.sch
 
 
-# check_links
+# check_links (sources; links to generated content are mapped to their sources)
 python tools/check_links/check_links.py --docs src
+# check_links on the generated site tree (run after the toolchain build; fails on broken links)
+python tools/check_links/check_links.py --docs site --raw
 
 # check examples against the schematrons
 python tools/check_schematron/checK_schematron.py -i src/examples/01_NeTEx_Spiez_Interlaken_Ost.xml  -s site/schematron/ch-profile_NETWORK_OFFER.sch

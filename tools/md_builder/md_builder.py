@@ -1734,6 +1734,18 @@ def parse_template_file(file_path, xsd_type_info):
             # Display element name as-is
             display_element_name = elem_name
 
+            # A bare ch-see on a container element (lowercase name like
+            # "facilities", "lines") would link to a non-existent table named
+            # after the container. Link to the child element's table instead.
+            if is_referenced and see_reference is None and elem_name and elem_name[0].islower():
+                child_names = [
+                    etree.QName(c).localname
+                    for c in element
+                    if isinstance(c, etree._Element)
+                ]
+                if child_names:
+                    see_reference = child_names[0]
+
             elements_data.append(
                 {
                     "sub": sub_markers,
@@ -2042,8 +2054,11 @@ def build_markdown_tables(input_path: str, output_path: str, xsd_path: str):
 
         if data:
             # Check for missing referenced files (only for directory mode)
-            if not is_single_file:
-                check_referenced_files_exist(data, input_path)
+            if not is_single_file and not check_referenced_files_exist(data, input_path):
+                raise SystemExit(
+                    f"Aborting: {xml_file} references template file(s) that do not exist - "
+                    "the generated table would contain broken links."
+                )
 
             # Generate markdown filename
             md_filename = os.path.splitext(xml_file)[0] + ".md"
