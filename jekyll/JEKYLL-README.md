@@ -1,6 +1,6 @@
 # Jekyll Documentation
 
-[Jekyll](https://jekyllrb.com) is used in the Github Action [pages.yaml](../.github/pages.yaml) to generate static html pages from generated Markdown (and 
+[Jekyll](https://jekyllrb.com) is used in the Github Action [pages.yaml](../.github/workflows/pages.yaml) to generate static html pages from generated Markdown (and 
 other source documents) in the `site` folder.
 
 See [Jekyll documentation](https://jekyllrb.com/docs/) for more info about Jekyll.

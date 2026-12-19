@@ -168,7 +168,7 @@ TimingLink TL
    
   
 ```
-
+*A simple "diagram" describing where each element in a ServiceJourney resides "->" reference, "*" elements*
 
 
 ## Rules to Observe
@@ -234,7 +234,7 @@ to describe a single day.
 The time format consists only of the hours, minutes (and seconds) of a 24-hour clock, e.g. `23:55:00`. 
 
 Times that pass midnight of the current `OperatingDay` are marked with a `DayOffset` element. 
-If a `ServiceJourney` runs over midnight, `DepartureDayOffset` (on `ServiceJourney`) is used for the start of the journey. Since `TimeDemandType` only holds relative durations (`RunTime`/`WaitTime`), there is no separate `DayOffset` element within `TimeDemandType` — any midnight crossing during the journey follows implicitly from cumulating `DepartureTime` with the `RunTime`/`WaitTime` values.
+If a `ServiceJourney` still belonging to an operating day starts after midnight (e.g. night buses), `DepartureDayOffset` (on `ServiceJourney`) is used for the start of the journey. Since `TimeDemandType` only holds relative durations (`RunTime`/`WaitTime`), there is no separate `DayOffset` element within `TimeDemandType` — any midnight crossing during the journey follows implicitly from cumulating `DepartureTime` with the `RunTime`/`WaitTime` values.
 
 
 ### Ordering of Elements
@@ -268,7 +268,7 @@ For all translations and other alternative texts use `MultilingualString`.
 #### Table
 - [Swiss profile NeTEx definition](../site/tables/AlternativeName.md)
 
-*→ [General NeTEx definition](../site/netex-html/AlternativeName.html)*
+*→ [General NeTEx definition](../xcore/netex/elements/AlternativeName.html)*
  
 #### Example
 - [XML Snippet](../site/xml-snippets/AlternativeName.xml)
@@ -321,7 +321,7 @@ Holds default values for certain basic parameters.
 #### Table
 - [Swiss profile NeTEx definition](../site/tables/FrameDefaults.md)
 
-*→ [General NeTEx definition](../site/netex-html/FrameDefaults.html)*
+*→ [General NeTEx definition](../xcore/netex/elements/FrameDefaults.html)*
 
 #### Example
 

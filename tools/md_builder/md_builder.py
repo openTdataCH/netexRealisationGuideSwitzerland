@@ -1532,7 +1532,11 @@ def parse_template_file(file_path, xsd_type_info):
 
             if element.get("ref"):
                 elem_key = f"{elem_key}_ref={element.get('ref')}"
-            elem_key = f"{elem_key}_L{level}"
+            # Include the full parent path so same-named children of different
+            # parents (e.g. Name under RhythmicalJourneyGroup vs HeadwayJourneyGroup)
+            # are not deduplicated against each other. Same-named siblings under
+            # the same parent share the same xml_path and are still deduplicated.
+            elem_key = f"{xml_path or ''}/{elem_key}_L{level}"
 
             if elem_key in processed_elements:
                 return
@@ -1729,6 +1733,18 @@ def parse_template_file(file_path, xsd_type_info):
 
             # Display element name as-is
             display_element_name = elem_name
+
+            # A bare ch-see on a container element (lowercase name like
+            # "facilities", "lines") would link to a non-existent table named
+            # after the container. Link to the child element's table instead.
+            if is_referenced and see_reference is None and elem_name and elem_name[0].islower():
+                child_names = [
+                    etree.QName(c).localname
+                    for c in element
+                    if isinstance(c, etree._Element)
+                ]
+                if child_names:
+                    see_reference = child_names[0]
 
             elements_data.append(
                 {
@@ -2038,8 +2054,11 @@ def build_markdown_tables(input_path: str, output_path: str, xsd_path: str):
 
         if data:
             # Check for missing referenced files (only for directory mode)
-            if not is_single_file:
-                check_referenced_files_exist(data, input_path)
+            if not is_single_file and not check_referenced_files_exist(data, input_path):
+                raise SystemExit(
+                    f"Aborting: {xml_file} references template file(s) that do not exist - "
+                    "the generated table would contain broken links."
+                )
 
             # Generate markdown filename
             md_filename = os.path.splitext(xml_file)[0] + ".md"

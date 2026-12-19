@@ -14,8 +14,11 @@ from tools.configuration import (
 )
 from tools.safe_path import safe_join
 
-TABLE_MD_LINK_TARGET_PATTERN = re.compile(r"(\[.*?\])(\((.*?\.md)[^)]*\))")
-TABLE_MD_LINK_TARGET_REPLACEMENT = r"\1(./tables/\3)"
+# Links between generated table files, e.g. "[Timeband](Timeband.md)" inside a
+# table that is inlined into a page. Rewritten to the rendered page at
+# ./tables/<Name>.html (Jekyll renders tables/<Name>.md as tables/<Name>.html).
+TABLE_MD_LINK_TARGET_PATTERN = re.compile(r"(\[.*?\])\(\.?/?(.*?)\.md([^)]*)\)")
+TABLE_MD_LINK_TARGET_REPLACEMENT = r"\1(./tables/\2.html\3)"
 
 
 def copy_media_folder(input_folder, output_folder):
