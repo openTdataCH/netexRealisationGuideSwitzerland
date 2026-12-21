@@ -6,10 +6,11 @@
 	<dataObjects>
 		<CompositeFrame id="ch:1:CompositeFrame:intermaps" version="1">
 			<ValidBetween>
-				<FromDate>2025-12-14T00:00:00</FromDate>
-				<ToDate>2026-12-13T23:59:59</ToDate>
+				<FromDate>2025-12-14T00:00:00</FromDate> <!-- time table year beginning -->
+				<ToDate>2026-12-13T23:59:59</ToDate> <!-- time table year ending -->
 			</ValidBetween>
 			<FrameDefaults>
+				<!-- standard for every line -->
 				<DefaultLocale>
 					<TimeZoneOffset>1</TimeZoneOffset>
 					<TimeZone>Europe/Zurich</TimeZone>
@@ -21,6 +22,7 @@
 			<frames>
 				<ResourceFrame id="ch:1:ResourceFrame:1" version="1">
 					<responsibilitySets>
+						<!-- we still keep those -->
 						<ResponsibilitySet id="ch:1:ResponsibilitySet:919" version="1">
 							<Name lang="de">Braunwald-Standseilbahn</Name>
 							<PrivateCode>919</PrivateCode>
@@ -51,6 +53,7 @@
 						</ResponsibilitySet>
 					</responsibilitySets>
 					<typesOfValue>
+						<!-- all ValueSet are the same for all NETWORK_OFFER. But you can reduce them to the ones that are needed and that the schematron demands. -->
 						<ValueSet id="ch:1:ValueSet:TypeOfProductCategory" version="1" nameOfClass="TypeOfProductCategory">
 							<Name>ProductCategories</Name>
 							<values>
@@ -70,6 +73,7 @@
 						</ValueSet>
 					</typesOfValue>
 					<organisations>
+						<!-- for a NETWORK_OFFER those would be minimal, however, for things not in the SITE_OFFER from ATLAS, we suggest that you add everything necesary -->
 						<Operator id="ch:1:sboid:100080" version="1">
 							<privateCodes>
 								<PrivateCode type="go">105</PrivateCode>
@@ -90,11 +94,12 @@
 				</ResourceFrame>
 				<SiteFrame id="ch:1:SiteFrame:1" version="1">
 					<stopPlaces>
+						<!-- in a pure NETWORK_OFFER this would not be needed, as only the ScheduledStopPoints are needed. Howwever, for things not in the SITE_OFFER from ATLAS, we suggest you keet it there -->
 						<StopPlace id="ch:1:sloid:3261" version="1">
 							<privateCodes>
 								<PrivateCode type="sloid">ch:1:sloid:3261</PrivateCode>
 								<PrivateCode type="didok">85032607</PrivateCode>
-								<PrivateCode type="intermaps">920</PrivateCode>
+								<PrivateCode type="intermaps">920</PrivateCode> <!-- if you have your own id, you can add them here -->
 							</privateCodes>
 							<Name>Braunwald</Name>
 							<Centroid>
@@ -106,6 +111,7 @@
 							</Centroid>
 							<StopPlaceType>liftStation</StopPlaceType>
 							<quays>
+								<!-- we always need at least one Quay, when a StopPlace is defined. -->
 								<Quay id="ch:1:sloid:3261:0:386512" version="1">
 									<privateCodes>
 										<PrivateCode type="sloid">ch:1:sloid:3261:0:386512</PrivateCode>
@@ -117,7 +123,7 @@
 											<Altitude>1243</Altitude>
 										</Location>
 									</Centroid>
-									<PublicCode>A</PublicCode>
+									<PublicCode>A</PublicCode> <!-- even when not shown to the public, a PublicCode should be assigned -->
 								</Quay>
 							</quays>
 						</StopPlace>
@@ -280,6 +286,7 @@
 				</SiteFrame>
 				<ServiceFrame id="ch:1:ServiceFrame:ts3" version="1">
 					<lines>
+						<!-- minimal lines must be defined (with a name). This might be replaced by more detailed information from an ATLAS SITE_OFFER. Whe think currently the information should be provided -->
 						<Line id="ch:1:slnid:1025132" version="1" responsibilitySetRef="ch:1:ResponsibilitySet:922">
 							<privateCodes>
 								<PrivateCode type="slnid">ch:1:slnid:1025132</PrivateCode>
@@ -292,8 +299,8 @@
 							</TransportSubmode>
 							<PublicCode>XYZ</PublicCode>
 							<OperatorRef ref="ch:1:sboid:101105" version="1"/>
-							<LineType>seasonal</LineType>
-							<TypeOfProductCategoryRef ref="ch:1:TypeOfProductCategory:SL" version="1"/>
+							<LineType>seasonal</LineType> <!-- only a limited number of LineType is allowed. See use case 11 touristic offers. And the template for Line. -->
+							<TypeOfProductCategoryRef ref="ch:1:TypeOfProductCategory:SL" version="1"/> <!-- use one of the valid values from  the mapping excel in /src/media --> 
 						</Line>
 						<Line id="ch:1:slnid:1025129" version="1" responsibilitySetRef="ch:1:ResponsibilitySet:919">
 							<privateCodes>
@@ -312,6 +319,7 @@
 						</Line>
 					</lines>
 					<scheduledStopPoints>
+						<!-- ScheduledStopPoint are very minimal, but must be there -->
 						<ScheduledStopPoint id="ch:1:sloid:3261:0:386512" version="1">
 							<Name lang="de">Braunwald</Name>
 							<StopType>liftStation</StopType>
@@ -334,6 +342,7 @@
 						</ScheduledStopPoint>
 					</scheduledStopPoints>
 					<stopAssignments>
+						<!-- We always reference also the Quay -->
 						<PassengerStopAssignment id="ch:1:PassengerStopAssignment:1044" version="1">
 							<ScheduledStopPointRef ref="ch:1:sloid:30956:0:398660" version="1"/>
 							<StopPlaceRef ref="ch:1:sloid:30956" version="1"/>
@@ -351,6 +360,7 @@
 						</PassengerStopAssignment>
 					</stopAssignments>
 					<timingLinks>
+						<!-- In the new profile we work with TimingLink. They say which ScheduledStopPoints are linked on a basic level. -->
 						<TimingLink id="tl-1" version="1">
 							<FromPointRef ref="ch:1:sloid:3260:0:862838" version="1" nameOfRefClass="ScheduledStopPoint"/>
 							<ToPointRef ref="ch:1:sloid:3261:0:386512" version="1" nameOfRefClass="ScheduledStopPoint"/>
@@ -365,6 +375,7 @@
 						</TimingLink>
 					</timingLinks>
 					<journeyPatterns>
+						<!-- In the new profile we also use ServiceJourneyPattern. They contain the the ScheduledStopPoints in sequence and details of what is possible there. -->
 						<ServiceJourneyPattern id="sjp-1" version="1">
                             <privateCodes>
                                 <PrivateCode type="sjyid">ch:1:sjyid:123123:12331</PrivateCode>
@@ -396,6 +407,16 @@
 									<ScheduledStopPointRef ref="ch:1:sloid:3261:0:386512" version="1"/>
 									<ForAlighting>false</ForAlighting>
 									<ForBoarding>true</ForBoarding>
+									<checkConstraints>
+										<!-- if you have known wait times you could add them here, you can create different ServiceJourneyPattern to have different queuing time e.g. 11:00-13 -->
+										<CheckConstraint id="generated" version="1">
+											<delays>
+												<CheckConstraintDelay id="generated" version="1">
+													<AverageDelay>PT2M</AverageDelay>
+												</CheckConstraintDelay>
+											</delays>
+										</CheckConstraint>
+									</checkConstraints>
 								</StopPointInJourneyPattern>
 								<StopPointInJourneyPattern id="spijp-4" version="1">
 									<ScheduledStopPointRef ref="ch:1:sloid:3260:0:862838" version="1"/>
@@ -424,6 +445,7 @@
 						</ServiceJourneyPattern>
 					</journeyPatterns>
 					<timeDemandTypes>
+						<!-- TimeDemand Type is a new structure and contains JourneyRunTime and JourneyWaitTime. The RunTime is applied to a TimingLink, the WaitTime to a ScheduledStopPoint or a StopPointInJourney. For touristic offers, it is mostly RunTimes. -->
 						<TimeDemandType id="tdt-1" version="1">
 							<runTimes>
 								<JourneyRunTime id="jrt-1" version="1">
@@ -452,6 +474,7 @@
 				</ServiceFrame>
 				<ServiceCalendarFrame id="ch:1:ServiceCalendarFrame:1" version="1">
 					<validityConditions>
+						<!-- The operating days -->
 						<AvailabilityCondition id="ch:1:AvailabilityCondition:712:86C257ED6F1D8A44FA786F61912CD3AAACE238C2" version="1">
 							<FromDate>2025-12-14T00:00:00</FromDate>
 							<ToDate>2026-12-13T23:59:59</ToDate>
@@ -466,11 +489,13 @@
 				</ServiceCalendarFrame>
 				<TimetableFrame id="ch:1:TimetableFrame:ts3" version="1" responsibilitySetRef="ch:1:ResponsibilitySet:919">
 					<vehicleJourneys>
+						<!-- It is still TemplateServiceJourney -->
 						<TemplateServiceJourney id="ch:1:TemplateServiceJourney_inbound:712:86C257ED6F1D8A44FA786F61912CD3AAACE238C2" version="1" responsibilitySetRef="ch:1:ResponsibilitySet:919">
 							<validityConditions>
 								<AvailabilityConditionRef ref="ch:1:AvailabilityCondition:712:86C257ED6F1D8A44FA786F61912CD3AAACE238C2" version="1"/>
 							</validityConditions>
 							<privateCodes>
+								<!-- The sjyid must be present. It i applied to every journey in the TemplateServiceJourney -->
 								<PrivateCode type="sjyid">ch:1:TemplateServiceJourney_inbound:712:86C257ED6F1D8A44FA786F61912CD3AAACE238C2</PrivateCode>
 							</privateCodes>
 							<TransportMode>funicular</TransportMode>
@@ -481,13 +506,15 @@
 							<TypeOfServiceRef ref="ch:1:TypeOfService:1" version="1"/>
 							<ServiceAlteration>planned</ServiceAlteration>
 							<DepartureTime>05:25:00</DepartureTime>
+							<DepartureDayOffset>0</DepartureDayOffset> <!-- optional when 0 -->
 							<JourneyDuration>PT7M</JourneyDuration>
-							<ServiceJourneyPatternRef ref="sjp-1" version="1"/>
-							<TimeDemandTypeRef ref="tdt-1" version="1"/>
+							<ServiceJourneyPatternRef ref="sjp-1" version="1"/> <!-- We reference a ServiceJourneyPattern -->
+							<TimeDemandTypeRef ref="tdt-1" version="1"/> <!-- and a TimeDemandType -->
 							<trainNumbers>
 								<TrainNumberRef ref="tn-1" version="1"/>
 							</trainNumbers>
 							<frequencyGroups>
+								<!-- for continuous apply a ScheduledHeadwayInterval of PT1M -->
 								<HeadwayJourneyGroup id="ch:1:HeadwayJourneyGroup_inbound:712:86C257ED6F1D8A44FA786F61912CD3AAACE238C2" version="1">
 									<FirstDepartureTime>05:25:00</FirstDepartureTime>
 									<LastDepartureTime>06:25:00</LastDepartureTime>
