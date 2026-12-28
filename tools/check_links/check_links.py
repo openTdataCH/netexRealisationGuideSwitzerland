@@ -24,6 +24,7 @@ file system.
 import argparse
 import os
 import re
+import sys
 
 from tools.configuration import DOCS_DIR, XSD_FILE_PATH
 from tools.safe_path import safe_join
@@ -33,10 +34,13 @@ PROJECT_ROOT = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 )
 
-# Links to generated site content, e.g. "../site/tables/StopPlace.md" or
-# "site/tables/StopPlace.html" (as generated into A5_annex_index.md)
-SITE_TABLES_LINK = re.compile(r"^(?:\.\./)*site/tables/([^/]+)\.(?:md|html)$")
-SITE_XML_SNIPPETS_LINK = re.compile(r"^(?:\.\./)*site/xml-snippets/([^/]+)\.xml$")
+# Links to generated site content, e.g. "../site/tables/StopPlace.md" (inlined by
+# expand_docs), "site/tables/StopPlace.html" or "./tables/StopPlace.html" (as
+# generated into A5_annex_index.md, which lives at the site root)
+SITE_TABLES_LINK = re.compile(r"^(?:\./|\.\./)*(?:site/)?tables/([^/]+)\.(?:md|html)$")
+SITE_XML_SNIPPETS_LINK = re.compile(
+    r"^(?:\./|\.\./)*(?:site/)?xml-snippets/([^/]+)\.xml$"
+)
 # Links to the generated NeTEx element documentation (xcore), e.g.
 # "../xcore/netex/elements/StopPlace.html" or "../site/netex-html/StopPlace.html"
 XCORE_ELEMENT_LINK = re.compile(
@@ -75,7 +79,7 @@ def get_target_file_path(target_path: str):
     return target_file_path
 
 
-def resolve_link(link_url, file_dir, templates_dir, xsd_element_names, link_root):
+def resolve_link(link_url, file_dir, templates_dir, xsd_element_names, link_root, raw=False):
     """Resolve a relative markdown link (anchor already removed).
 
     Returns a tuple (status, target_path, note):
@@ -84,34 +88,40 @@ def resolve_link(link_url, file_dir, templates_dir, xsd_element_names, link_root
     - ("skip", None, note): the link target cannot be checked
     - ("broken", None, note): the link target is known to be invalid
 
+    In raw mode the folder being checked is treated as the final generated
+    site: links to generated tables/snippets are resolved against the folder
+    itself (not remapped to the templates), and links to the xcore element
+    documentation (not part of the automated build) are skipped.
+
     Raises ValueError if the link escapes the link root.
     """
     # Links into the generated site folder are checked against the source
     # files the content is generated from. The site folder is a build
     # artifact excluded from git - it may not exist or be outdated.
-    match = SITE_TABLES_LINK.match(link_url)
-    if match:
-        return (
-            "check",
-            os.path.join(templates_dir, match.group(1) + ".xml"),
-            "site/tables page is generated from this template",
-        )
+    if not raw:
+        match = SITE_TABLES_LINK.match(link_url)
+        if match:
+            return (
+                "check",
+                os.path.join(templates_dir, match.group(1) + ".xml"),
+                "site/tables page is generated from this template",
+            )
 
-    match = SITE_XML_SNIPPETS_LINK.match(link_url)
-    if match:
-        return (
-            "check",
-            os.path.join(templates_dir, match.group(1) + ".xml"),
-            "xml snippet is generated from this template",
-        )
+        match = SITE_XML_SNIPPETS_LINK.match(link_url)
+        if match:
+            return (
+                "check",
+                os.path.join(templates_dir, match.group(1) + ".xml"),
+                "xml snippet is generated from this template",
+            )
 
     match = XCORE_ELEMENT_LINK.match(link_url)
     if match:
-        if xsd_element_names is None:
+        if raw or xsd_element_names is None:
             return (
                 "skip",
                 None,
-                "xcore documentation (NeTEx XSD not available - not checked)",
+                "xcore documentation (not part of the automated build - not checked)",
             )
         element_name = match.group(1)
         if element_name in xsd_element_names:
@@ -149,8 +159,12 @@ def print_link_message(prefix, file_path, docs_folder, link_text, link_url, deta
     print()
 
 
-def check_markdown_links(docs_folder):
-    """Check all relative links in markdown files."""
+def check_markdown_links(docs_folder, raw=False, quiet=False):
+    """Check all relative links in markdown files.
+
+    Returns the number of broken links found. With raw=True the folder is
+    treated as the final generated site tree (see resolve_link).
+    """
     markdown_extensions = (".md", ".MD", ".markdown", ".Markdown")
     link_pattern = r"\[([^\]]+)\]\(([^)]+)\)"
 
@@ -180,7 +194,9 @@ def check_markdown_links(docs_folder):
         print(f"INFO: NeTEx XSD not found at {xsd_dir}")
         print("  Links to the xcore element documentation will be skipped.\n")
 
-    print(f"Checking relative links in folder {docs_folder}")
+    if not quiet:
+        mode = " (raw: generated site tree)" if raw else ""
+        print(f"Checking relative links in folder {docs_folder}{mode}")
 
     for root, dirs, files in os.walk(docs_folder):
         for file in files:
@@ -243,6 +259,7 @@ def check_markdown_links(docs_folder):
                             templates_dir,
                             xsd_element_names,
                             link_root,
+                            raw=raw,
                         )
                     except ValueError:
                         broken_links += 1
@@ -308,24 +325,27 @@ def check_markdown_links(docs_folder):
                     else:
                         working_links += 1
 
-    print("\nLink checking summary:")
-    print(f"  Total relative links checked: {total_links}")
-    print(f"  Working links: {working_links}")
-    print(f"  Broken links: {broken_links}")
-    if skipped_links > 0:
-        print(f"  Skipped links (not checkable): {skipped_links}")
-    if backslash_warnings > 0:
-        print(f"  Backslash warnings: {backslash_warnings}")
-
-    if broken_links == 0 and backslash_warnings == 0:
-        print("  Status: All links are valid! :)")
-    else:
-        status_messages = []
-        if broken_links > 0:
-            status_messages.append(f"Found {broken_links} broken links")
+    if not quiet:
+        print("\nLink checking summary:")
+        print(f"  Total relative links checked: {total_links}")
+        print(f"  Working links: {working_links}")
+        print(f"  Broken links: {broken_links}")
+        if skipped_links > 0:
+            print(f"  Skipped links (not checkable): {skipped_links}")
         if backslash_warnings > 0:
-            status_messages.append(f"Found {backslash_warnings} backslash warnings")
-        print(f"  Status: {', '.join(status_messages)} :(")
+            print(f"  Backslash warnings: {backslash_warnings}")
+
+        if broken_links == 0 and backslash_warnings == 0:
+            print("  Status: All links are valid! :)")
+        else:
+            status_messages = []
+            if broken_links > 0:
+                status_messages.append(f"Found {broken_links} broken links")
+            if backslash_warnings > 0:
+                status_messages.append(f"Found {backslash_warnings} backslash warnings")
+            print(f"  Status: {', '.join(status_messages)} :(")
+
+    return broken_links
 
 
 def main():
@@ -337,9 +357,18 @@ def main():
         default=DOCS_DIR,
         help=f"Documentation folder to process (default: {DOCS_DIR})",
     )
+    parser.add_argument(
+        "--raw",
+        action="store_true",
+        help="Treat --docs as the final generated site tree: resolve links against "
+        "it directly instead of remapping generated content to its sources, and "
+        "skip links to the xcore documentation (not part of the automated build).",
+    )
     args = parser.parse_args()
 
-    check_markdown_links(args.docs)
+    broken = check_markdown_links(args.docs, raw=args.raw)
+    if broken:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

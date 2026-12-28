@@ -142,7 +142,7 @@ A public transport service line with a `Name`, `TransportMode`, and `Operator`. 
 
 ### Usage Notes
 - slnid will be integrated wherever possible. We currently think that - where it exists - it has the necessary properties to be used in the `@id` of the element.
-- For foreign lines an `@d` might need to be generated.
+- For foreign lines an `@id` might need to be generated.
 - We store the slnid whenever possible in `@id`, `privateCodes/PrivateCode` and `KeyList`.
 - Information about the Swiss line id (slnid) can be found [here](https://www.oev-info.ch/de/datenmanagement/swiss-identification-public-transport-sid4pt/swiss-line-identification-slnid).
 - Handling of mixed lines is defined in its own [use case (uc017)](uc17_mixed_lines.md). The relevant factors are described in the Line element as well. We have a full [example](examples/14_NeTEx_CH_Linie_722_Mischbetrieb.xml) on it. - Be aware that for mixed lines there might be multiple `Line`s in NeTEx. Otherwise, the relevant `Operator` must be set on the `ServiceJourney`.
@@ -348,7 +348,7 @@ See [TimeDemandType](#timedemandtype).
   needs to be added for that too.
 - Multiple visits of the same `ScheduledStopPoint` within a
   `ServiceJourneyPattern` are addressed with a `JourneyWaitTime` that has a 
-  `StopPointInServiceJourneyPatternRef` instead of a `ScheduledStopPointRef` like the regular ones.
+  `StopPointInJourneyPatternRef` instead of a `ScheduledStopPointRef` like the regular ones.
 - `@id` needs to be kept stable between exports.
 
 ## ServiceJourneyPattern

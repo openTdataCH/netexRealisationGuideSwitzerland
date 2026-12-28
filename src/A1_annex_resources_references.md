@@ -76,7 +76,6 @@ Transmodel Ecosystem - umbrella organisation for all standards derived from Tran
 (under construction)
 
 ## Other Ressources
-
 - [https://opentransportdata.swiss/de/cookbook/timetable-cookbook/netex](https://opentransportdata.swiss/de/cookbook/timetable-cookbook/netex) (opentransportdata.swiss)
 - [https://www.vdv.de/netex.aspx](https://www.vdv.de/netex.aspx) (vdv.de)
 - [Swiss Location Identification (SLOID)](https://www.oev-info.ch/de/datenmanagement/swiss-identification-public-transport-sid4pt/swiss-location-identification-sloid) (öv-info.ch)

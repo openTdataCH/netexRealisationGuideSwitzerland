@@ -37,7 +37,7 @@ Contains shared resources used / referenced in other frames - organisations (`Op
 ### Table
 - [Swiss profile NeTEx definition](../site/tables/ResourceFrame.md)
 
-*→ [General NeTEx definition](../site/netex-html/ResourceFrame.html)*
+*→ [General NeTEx definition](../xcore/netex/elements/ResourceFrame.html)*
 
 ### Example
 - [XML Snippet](../site/xml-snippets/ResourceFrame.xml)
@@ -68,7 +68,7 @@ We use this element to  describe the different roles of the participating compan
 ### Table
 - [Swiss profile NeTEx definition](../site/tables/ResponsibilitySet.md)
 
-*→ [General NeTEx definition](../site/netex-html/ResponsibilitySet.html)*
+*→ [General NeTEx definition](../xcore/netex/elements/ResponsibilitySet.html)*
 
 ### Example
 - [XML Snippet](../site/xml-snippets/ResponsibilitySet.xml)
