@@ -65,7 +65,7 @@
 									<!-- ch-usage: expected -->
 									<TimingLinkRef ref="generated" versionRef="1">
 										<!-- ch-usage: mandatory -->
-										<!-- ch-note: The timing link that is used here and that that does have a given run time. The same TimingLink may be referenced several times. As XML is ordered, the appropriate one is to be used. Always in tandem with the ServiceJourneyPattern's list of StopPointInServiceJourney.-->
+										<!-- ch-note: The `TimingLink` between two consecutive stops of the `ServiceJourneyPattern`. The `JourneyRunTime`s are in the same order as the `StopPointInJourneyPattern`s: N stops need exactly N-1 `JourneyRunTime`s. The same `TimingLink` may be referenced several times, also with a different `RunTime`. -->
 									</TimingLinkRef>
 									<RunTime><!-- ch-usage: mandatory -->PT5M</RunTime>
 								</JourneyRunTime>

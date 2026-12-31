@@ -2,7 +2,7 @@
 <!--
 We use a BLS train from Bern to Luzern.
 In Wolhusen it changes the train number to 4487 (was 4357 before).
-Modeled per CH RV 2.0 decision as two ServiceJourneys sharing one
+Modeled per CH RV 2.0 decision as two ServiceJourneys, each with its own
 ServiceJourneyPattern, linked via ServiceJourneyInterchange at Wolhusen.
 The change of train number is NOT modeled via JourneyPart/TrainNumberChange
 (deprecated in the Swiss profile).
@@ -696,11 +696,6 @@ Luzern			  22:03
 								<StopPointInJourneyPattern id="spijp8" version="1">
 									<ScheduledStopPointRef ref="ch:1:SchedStopPoint:8215" version="1"/>
 									<ForAlighting>true</ForAlighting>
-									<ForBoarding>true</ForBoarding>
-								</StopPointInJourneyPattern>
-								<StopPointInJourneyPattern id="spijp9" version="1">
-									<ScheduledStopPointRef ref="ch:1:SchedStopPoint:8218" version="1"/>
-									<ForAlighting>true</ForAlighting>
 									<ForBoarding>false</ForBoarding>
 								</StopPointInJourneyPattern>
 							</pointsInSequence>
@@ -711,9 +706,14 @@ Luzern			  22:03
 							</RouteView>
 							<DirectionType>inbound</DirectionType>
 							<pointsInSequence>
+								<StopPointInJourneyPattern id="spijp9" version="1">
+									<ScheduledStopPointRef ref="ch:1:SchedStopPoint:8215" version="1"/>
+									<ForAlighting>false</ForAlighting>
+									<ForBoarding>true</ForBoarding>
+								</StopPointInJourneyPattern>
 								<StopPointInJourneyPattern id="spijp10" version="1">
 									<ScheduledStopPointRef ref="ch:1:SchedStopPoint:8218" version="1"/>
-									<ForAlighting>false</ForAlighting>
+									<ForAlighting>true</ForAlighting>
 									<ForBoarding>true</ForBoarding>
 								</StopPointInJourneyPattern>
 								<StopPointInJourneyPattern id="spijp11" version="1">
@@ -769,7 +769,7 @@ Luzern			  22:03
 									<WaitTime>PT2M</WaitTime>
 								</JourneyWaitTime>
 								<JourneyWaitTime id="ch:1:JourneyWaitTime:Bern_Wolhusen:3" version="1">
-									<ScheduledStopPointRef ref="ch:1:SchedStopPoint:8218" version="1"/>
+									<ScheduledStopPointRef ref="ch:1:SchedStopPoint:8211" version="1"/>
 									<WaitTime>PT1M</WaitTime>
 								</JourneyWaitTime>
 							</waitTimes>
@@ -847,8 +847,8 @@ Luzern			  22:03
 					<journeyInterchanges>
 						<ServiceJourneyInterchange id="ch:1:SJI:1" version="1">
 							<StaySeated>true</StaySeated>
-							<FromPointRef ref="ch:1:SchedStopPoint:8211" version="1" nameOfRefClass="ScheduledStopPoint"/>
-							<ToPointRef ref="ch:1:SchedStopPoint:8211" version="1" nameOfRefClass="ScheduledStopPoint"/>
+							<FromPointRef ref="ch:1:SchedStopPoint:8215" version="1" nameOfRefClass="ScheduledStopPoint"/>
+							<ToPointRef ref="ch:1:SchedStopPoint:8215" version="1" nameOfRefClass="ScheduledStopPoint"/>
 							<FromServiceJourneyRef ref="ch:1:sjyid:Bern_Wolhusen:1" version="1"/>
 							<ToServiceJourneyRef ref="ch:1:sjyid:Wolhusen_Luzern:1" version="1"/>
 						</ServiceJourneyInterchange>

@@ -93,13 +93,32 @@ A `ServiceJourney` represents a planned trip in the timetable operating on a rec
 ### Calculation of Passing Times at Stops
 - The departure and arrival times of a `ServiceJourney` are determined by the `ServiceJourneyPattern` and the `TimeDemandType` referenced by the `ServiceJourney`.
 - Element `ServiceJourney/DepartureTime` contains the departure time at the first `ScheduledStopPoint` indicated by  `ServiceJourneyPattern/pointsInSequence/StopPointInJourneyPattern[1]`. 
-- The arrival time at all subsequent `ScheduledStopPoint`s is calculated by adding the run time between the previous `ScheduledStopPoint` and the current `ScheduledStopPoint` of the `ServiceJourneyPattern`. The correct run time is obtained by searching `TimeDemandType/runTimes/JourneyRunTime/Runtime` with the `TimingLink` corresponding to the previous and current `ScheduledStopPoint`. The `TimingLink` to be used is indicated by `ServiceJourneyPattern/pointsInSequence/StopPointInJourneyPattern/OnwardTimingLinkRef`.
+- The arrival time at all subsequent `ScheduledStopPoint`s is calculated by adding the run time between the previous `ScheduledStopPoint` and the current `ScheduledStopPoint` of the `ServiceJourneyPattern`. The run times are assigned **by order**: The first `JourneyRunTime` in `TimeDemandType/runTimes` is the run time from the first to the second `StopPointInJourneyPattern`, the second one is the run time from the second to the third, and so on. A `ServiceJourneyPattern` with N `StopPointInJourneyPattern` therefore needs exactly N-1 `JourneyRunTime`s. The `TimingLink` of each `JourneyRunTime` must connect these two stops. `OnwardTimingLinkRef` is not needed.
 - The departure time at each `ScheduledStopPoint` is obtained by adding `TimeDemandType/waitTimes/JourneyWaitTime/Waitime` for the `ScheduledStopPoint`. Please observe that a `ScheduledStopPoint` may be visited more than once within a `ServiceJourneyPattern` and may have different waiting times at each visit. In this case, `TimeDemandType/waitTimes/StopPointInJourneyPatternRef` will be used to override `TimeDemandType/waitTimes/ScheduledStopPointRef`. 
 
 ## Multiple visits to the same stop in a ServiceJourney and multiple usage of the same timing link in the same ServiceJourney
 If a specific stop is visited multiple time this is only a problem, when there are different wait time. Usually, a `WaitTime` contains a `ScheduledStopPointRef` and is valid for all visits. If you need a different `WaitTime` then it needs to do the reference with a `StopPointInJourneyPatternRef`. The second one takes precedence, if both exist.
 
-If the same link between two stops is traveled twice with a different `RunTime`, then the `JourneyRunTime` needs to be different, but it can keep the same `TimingLinkRef` as the time is stored in the `JourneyRunTime` and not the `RunTime`. 
+If the same link between two stops is traveled twice, there is one `JourneyRunTime` for each time. Both can use the same `TimingLinkRef`, also with a different `RunTime`. The order of the `JourneyRunTime`s shows which one is used.
+
+> Example: Bus line 385 (Arolla, La Gouille – Evolène) travels from Les Haudères to Evolène twice, first in 10 minutes and later in 5 minutes. The journey has 7 stops and therefore 6 `JourneyRunTime`s. The second and the sixth one use the same `TimingLink`.
+
+```xml
+<runTimes>
+  <!-- ... run time 1: La Gouille - Les Haudères -->
+  <!-- run time 2: Les Haudères - Evolène, first time -->
+  <JourneyRunTime id="ch:1:JourneyRunTime:385:2" version="1">
+    <TimingLinkRef ref="ch:1:TimingLink:LesHauderes-Evolene" version="1"/>
+    <RunTime>PT10M</RunTime>
+  </JourneyRunTime>
+  <!-- ... run times 3 to 5: Evolène - Les Haudères - Ferpècle - Les Haudères -->
+  <!-- run time 6: Les Haudères - Evolène, second time -->
+  <JourneyRunTime id="ch:1:JourneyRunTime:385:6" version="1">
+    <TimingLinkRef ref="ch:1:TimingLink:LesHauderes-Evolene" version="1"/>
+    <RunTime>PT5M</RunTime>
+  </JourneyRunTime>
+</runTimes>
+```
 
 ## Very special case: two ServiceJourneys during change from summer to winter time
 In this case:

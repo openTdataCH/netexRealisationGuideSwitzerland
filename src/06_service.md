@@ -402,6 +402,8 @@ different traffic or dwell conditions (e.g. peak vs. off-peak).
 
 ### Usage Notes
 - `WaitTime` is only needed when greater than 0.
+- The `JourneyRunTime`s are in the same order as the stops of the `ServiceJourneyPattern`. For N stops, there are exactly N-1 `JourneyRunTime`s. See [Calculation of Passing Times at Stops](08_timetable.md#calculation-of-passing-times-at-stops).
+- `ServiceJourneyPattern`s can only share a `TimeDemandType` if they have the same sequence of `TimingLink`s. For example, the outbound and the inbound direction need separate `TimeDemandType`s.
 - `RunTime` references the relevant `TimingLink` via `TimingLinkRef`;
   `WaitTime` references the relevant `ScheduledStopPoint` directly via
   `TimingPointRef` — not via `TimingLink`.
