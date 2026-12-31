@@ -84,8 +84,8 @@ class TrainInCompoundTrain {
         JourneyPartCoupleRef
         TrainNumberRef
         TrainBlockPartRef
-        FromStopPointRef
-        ToStopPointRef
+        FromPointInPatternRef
+        ToPointInPatternRef
     }
 
     class PassengerStopAssignment {

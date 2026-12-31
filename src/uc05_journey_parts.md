@@ -37,8 +37,8 @@ graph LR
   <!-- ... passingTimes ... -->
   <parts>
     <JourneyPart id="ch:1:JourneyPart:703-bistro-1" version="1">
-      <FromStopPointRef ref="ch:1:sloid:7000:4:7" version="1"/>
-      <ToStopPointRef ref="ch:1:sloid:218:7" version="1"/>
+      <FromPointInPatternRef ref="ch:SBB:JP:703-00:1" version="1"/>
+      <ToPointInPatternRef ref="ch:SBB:JP:703-00:2" version="1"/>
       <StartTime>05:29:00</StartTime>
       <StartTimeDayOffset>0</StartTimeDayOffset>
       <EndTime>06:28:00</EndTime>
@@ -49,8 +49,8 @@ graph LR
       </facilities>
     </JourneyPart>
     <JourneyPart id="ch:1:JourneyPart:703-bistro-2" version="1">
-      <FromStopPointRef ref="ch:1:sloid:3000:501:33" version="1"/>
-      <ToStopPointRef ref="ch:1:sloid:6302:1" version="1"/>
+      <FromPointInPatternRef ref="ch:SBB:JP:703-00:3" version="1"/>
+      <ToPointInPatternRef ref="ch:SBB:JP:703-00:5" version="1"/>
       <StartTime>06:57:00</StartTime>
       <StartTimeDayOffset>0</StartTimeDayOffset>
       <EndTime>07:52:00</EndTime>
@@ -150,8 +150,10 @@ We don't use `JourneyPart` for this. `NoticeAssignment` can be valid only for a 
 ## Usage Notes
 
 - `JourneyPart`s are nested directly within the `ServiceJourney` under `<parts>`.
-- For a facility change, `FromStopPointRef` / `ToStopPointRef` reference `ScheduledStopPoint`s of the `ServiceJourney` itself — a `JourneyPart` cannot introduce new stops.
-- For a direct carriage, `FromPointInPatternRef` / `ToPointInPatternRef` reference points in the `ServiceJourneyPattern` of the pulling train given in `ParentJourneyRef`.
+- The section is always given with `FromPointInPatternRef` / `ToPointInPatternRef`. They reference a `StopPointInJourneyPattern`:
+  - For a direct carriage, it belongs to the `ServiceJourneyPattern` of the pulling train given in `ParentJourneyRef`.
+  - In all other cases, it belongs to the `ServiceJourneyPattern` of the `ServiceJourney` itself. A `JourneyPart` cannot introduce new stops.
+- `FromStopPointRef` / `ToStopPointRef` are **not used**. They are ambiguous if a journey serves the same `ScheduledStopPoint` more than once, e.g. on a circular line.
 - A `ServiceFacilitySet` on a `JourneyPart` is valid for this part only.
 - `JourneyPartCouple` is **not used** in the Swiss profile, neither for splitting and joining (use `ServiceJourneyInterchange`, see [uc02 Joining and splitting](uc02_joining_splitting.md)) nor for direct carriages.
 - `JourneyPart` may become relevant for train composition (Wagenreihung) data in a future version of the profile. See [uc15 Formations](uc15_formations.md).
