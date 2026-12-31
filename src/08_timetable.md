@@ -299,3 +299,4 @@ to the fact that the passenger should not change vehicle as the transfer is impl
 
 ## ServiceFacilitySet
 *→ [see ResourceFrame](./09_resources.md#servicefacilityset)*
+

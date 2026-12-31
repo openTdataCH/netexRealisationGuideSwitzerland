@@ -26,7 +26,8 @@ graph LR
 
 | HRDF | NeTEx RG1 | NeTEx RG2 | Use Case |
 |------|-----------|-----------|----------|
-| `[durchbi]` | `JourneyMeeting` | `ServiceJourneyInterchange` with `StaySeated=true` and `ChangeWithinVehicle=true` | Splitting / Joining at splitting- / joining point |
+| `[durchbi]` | `JourneyMeeting` | `ServiceJourneyInterchange` with `StaySeated=false` and `ChangeWithinVehicle=true` | Splitting at the splitting point |
+| `[durchbi]` | `JourneyMeeting` | `ServiceJourneyInterchange` with `StaySeated=true` | Joining at the joining point |
 
 **HRDF example (Bern – Spiez – Brig/Zweisimmen):**
 
@@ -75,6 +76,8 @@ In RG 1.0, each branch required a separate `JourneyMeeting` at the splitting poi
 
 In RG 2.0, splitting and joining are modelled exclusively using `ServiceJourneyInterchange`. One interchange per branch is required.
 
+The journey before the splitting point (Stammfahrt) is a single `ServiceJourney`. Both interchanges reference it in `FromServiceJourneyRef`. The example therefore has three `ServiceJourney`s: Bern – Spiez, Spiez – Brig and Spiez – Zweisimmen.
+
 `JourneyPart` and `JourneyPartCouple` are **not used** in the RG 2.0 for
 splitting and joining.
 
@@ -86,7 +89,7 @@ splitting and joining.
     <AvailabilityConditionRef ref="ch:1:AvailabilityCondition:c6300" version="1"/>
   </validityConditions>
   <Description>Flügelung Spiez → Brig</Description>
-  <StaySeated>true</StaySeated>
+  <StaySeated>false</StaySeated>
   <CrossBorder>false</CrossBorder>
   <ChangeWithinVehicle>true</ChangeWithinVehicle>
   <StandardWaitTime>PT2M</StandardWaitTime>
@@ -101,23 +104,22 @@ splitting and joining.
     <AvailabilityConditionRef ref="ch:1:AvailabilityCondition:u7600" version="1"/>
   </validityConditions>
   <Description>Flügelung Spiez → Zweisimmen</Description>
-  <StaySeated>true</StaySeated>
+  <StaySeated>false</StaySeated>
   <CrossBorder>false</CrossBorder>
   <ChangeWithinVehicle>true</ChangeWithinVehicle>
   <StandardWaitTime>PT2M</StandardWaitTime>
   <FromPointRef ref="ch:1:ScheduledStopPoint:8507483:3" version="1" nameOfClass="ScheduledStopPoint"/>
   <ToPointRef ref="ch:1:ScheduledStopPoint:8507483:3" version="1" nameOfClass="ScheduledStopPoint"/>
-  <FromServiceJourneyRef ref="ch:1:ServiceJourney:ch:1:sjyid:100015:4171-001_91001N.j26_440" version="1"/>
+  <FromServiceJourneyRef ref="ch:1:ServiceJourney:ch:1:sjyid:100015:4171-001_91001N.j26_439" version="1"/>
   <ToServiceJourneyRef ref="ch:1:ServiceJourney:ch:1:sjyid:100015:6823-001_91011N.j26_149" version="1"/>
 </ServiceJourneyInterchange>
 ```
 
-> - `StaySeated=true` indicates that the passenger does not need to leave the vehicle — the train continues physically as one unit until the splitting point.
+> - `StaySeated=false` indicates that the passenger may not be able to remain seated. Together with `ChangeWithinVehicle=true`, it does not mean a transfer to another train.
 > - `ChangeWithinVehicle=true` indicates that passengers must move to the correct coach within the train before the split, as each coach continues to a different destination after the splitting point.
 
 The detailed handling is described for the element [ServiceJourneyInterchange](08_timetable.md#servicejourneyinterchange).
 
-- [Example](../site/xml-snippets/ServiceJourneyInterchange.xml)
 - [Example Splitting (Flügelzug Bern–Spiez–Brig/Zweisimmen)](./examples/06_NeTEx_CH_Bern_Spiez_Zweisimmen.xml)
 
 ## Related use cases
