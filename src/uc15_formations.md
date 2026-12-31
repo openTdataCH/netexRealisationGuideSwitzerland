@@ -393,4 +393,4 @@ In addition, the passage between the open and the closed coaches is closed. `For
 
 The IDs in these snippets are illustrative.
 
-> **TODO** Single closed doors of a coach are not modelled yet. NeTEx offers `DeckEntranceAssignment` with `EntranceSetting` `lockedShut` for this. However, each door must then be defined as a `PassengerEntrance`, and the Swiss profile does not use this element yet.
+> **Note** Single closed doors of a coach are not modelled yet. NeTEx offers `DeckEntranceAssignment` with `EntranceSetting` `lockedShut` for this. However, each door must then be defined as a `PassengerEntrance`, and the Swiss profile does not use this element yet.
