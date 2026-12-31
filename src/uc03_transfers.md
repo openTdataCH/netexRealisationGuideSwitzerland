@@ -61,9 +61,18 @@ The differences between the various situations are to be differentiated with the
 
 | Situation | `StaySeated` | `Guaranteed` | Description |
 |-----------|-------------|--------------|-------------|
-| Connection prohibited | — | — | `InterchangeRule` explicitly forbidding the connection |
+| Connection prohibited | `false` | `false` | `StandardTransferTime` is `PT999M`, see below |
 | Transfer required | `false` | `false` / `true` | Passenger must change vehicles |
 | Through-service (stay seated) | `true` | `true` | Passenger remains in vehicle → see [uc01_durchbindung](uc01_durchbindung.md) |
+
+**Prohibited connection:** It is modelled as a `ServiceJourneyInterchange` with `StandardTransferTime` `PT999M`. This is not a real transfer time. It means that journey planners must not offer this transfer. In HRDF, it is a UMSTEIGZ entry with a transfer time of 999 minutes.
+
+```xml
+<StaySeated>false</StaySeated>
+<Planned>true</Planned>
+<Guaranteed>false</Guaranteed>
+<StandardTransferTime>PT999M</StandardTransferTime>
+```
 
 - [Example](../site/xml-snippets/ServiceJourneyInterchange_UMSTEIGZ.xml)
 

@@ -24,7 +24,7 @@
 							<Planned><!-- ch-usage: mandatory -->true</Planned>
 							<Guaranteed><!-- ch-usage: optional -->false</Guaranteed>
 							<StandardWaitTime><!-- ch-usage: optional --><!-- ch-note: Used for joining/splitting and waiting in vehicle -->PT9M</StandardWaitTime>
-							<StandardTransferTime><!-- ch-usage: expected --><!-- used for transfers from UMSTEIGZ and UMSTEIGL-->PT2M</StandardTransferTime>
+							<StandardTransferTime><!-- ch-usage: expected --><!-- ch-note: Used for transfers from UMSTEIGZ and UMSTEIGL. PT999M means that the connection is prohibited. -->PT2M</StandardTransferTime>
 							<FromPointRef ref="ch:1:ScheduledStopPoint:8506131:1" versionRef="1" nameOfRefClass="ScheduledStopPoint">
 								<!-- ch-usage: mandatory -->
 								<!-- ch-note: ScheduledStopPoint at which the feeder journey arrives. Replaces StopPlaceRef+FeederFilter from InterchangeRule. -->
