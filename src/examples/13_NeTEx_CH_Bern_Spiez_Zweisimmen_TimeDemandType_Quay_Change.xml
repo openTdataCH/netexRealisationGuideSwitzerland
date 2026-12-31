@@ -682,13 +682,14 @@
 						</TypeOfService>
 					</typesOfService>
 					<journeyInterchanges>
-						<!-- Durchbindung Spiez: SJ1 (RE Bern→Spiez) → SJ2 (R Spiez→Zweisimmen) -->
+						<!-- Flügelung Spiez: SJ1 (RE Bern→Spiez) → SJ2 (R Spiez→Zweisimmen) -->
 						<ServiceJourneyInterchange version="1" id="ch:1:ServiceJourneyInterchange:SJ1-SJ2-Spiez">
 							<validityConditions>
 								<AvailabilityConditionRef ref="ch:1:AvailabilityCondition:1" version="1"/>
 							</validityConditions>
-							<StaySeated>true</StaySeated>
+							<StaySeated>false</StaySeated>
 							<CrossBorder>false</CrossBorder>
+							<ChangeWithinVehicle>true</ChangeWithinVehicle>
 							<Planned>true</Planned>
 							<Guaranteed>true</Guaranteed>
 							<FromPointRef ref="ch:1:sloid:7483:0:954324" version="1" nameOfRefClass="ScheduledStopPoint"/>

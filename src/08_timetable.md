@@ -245,6 +245,15 @@ to the fact that the passenger should not change vehicle as the transfer is impl
 `StaySeated=true` should be used for through-services (Durchbindung) and joining (Vereinigung). While splitting (Flügelzug) technically involves different vehicle parts, the passenger does not leave the train — however, they may need to move to the correct coach. For splitting, `StaySeated=false` combined with
 `ChangeWithinVehicle=true` is therefore the correct modelling. See [uc02 Joining and splitting](uc02_joining_splitting.md).
 
+| Situation | `StaySeated` | `ChangeWithinVehicle` | Meaning for the passenger |
+|-----------|--------------|-----------------------|---------------------------|
+| Through-service (Durchbindung) | `true` | `false` | Stays seated |
+| Joining (Vereinigung) | `true` | `false` | Stays seated |
+| Splitting (Flügelzug) | `false` | `true` | Does not leave the train, but may have to move to the correct coach |
+| Transfer between two vehicles | `false` | `false` | Must change vehicles |
+
+`StaySeated=true` and `ChangeWithinVehicle=true` are not combined.
+
 ### Table
 
 - [Swiss profile NeTEx definition](../site/tables/ServiceJourneyInterchange.md)
@@ -260,15 +269,15 @@ to the fact that the passenger should not change vehicle as the transfer is impl
 - The use cases are outlined in the use cases: splitting/joinging, remain seated in the same vehicle (between service journeys), guaranteed connections)
 - `ServiceJourneyInterchange` is placed in the `TimetableFrame` within the `journeyInterchanges` collection.
 - `StaySeated=true` indicates that the passenger remains in the vehicle — typically used for through-services (Durchbindung) and joining (Vereinigung). See [uc01 Durchbindung](uc01_durchbindung.md).
-- `StaySeated=false` indicates that the passenger must change vehicles. This covers guaranteed and non-guaranteed connections. See [uc03 Transfers](uc03_transfers.md).
+- `StaySeated=false` without `ChangeWithinVehicle=true` indicates that the passenger must change vehicles. This covers guaranteed and non-guaranteed connections. See [uc03 Transfers](uc03_transfers.md).
 - `Guaranteed=true` explicitly marks the connection as guaranteed. 
 - `MaximumWaitTime` defines how long the distributor waits — if absent, no explicit wait time is defined.
 - `CrossBorder=true` must be set if the interchange crosses a national border.
-- `ChangeWithinVehicle=true` indicates that in case of train splitting, the passenger may have to move to a different part of the train. Default is `false`. See [uc02 Joining and splitting](uc02_joining_splitting.md)
+- `ChangeWithinVehicle=true` indicates that in case of train splitting, the passenger may have to move to a different part of the train. It is combined with `StaySeated=false`. Default is `false`. See [uc02 Joining and splitting](uc02_joining_splitting.md)
 - `FromPointRef` and `ToPointRef` reference the `ScheduledStopPoint` at which the interchange takes place. For a line change at the same stop, both refs point to the same `ScheduledStopPoint`.
 - `FromServiceJourneyRef` references the feeder journey; `ToServiceJourneyRef` references the distributor journey. Note: the deprecated elements `FromJourneyRef` / `ToJourneyRef` from RG 1.0 (`JourneyMeeting`) must not be used.
 - Element order must follow the XSD sequence: `StaySeated` → `CrossBorder` → `ChangeWithinVehicle` → `MaximumWaitTime` → `FromPointRef` / `ToPointRef` → `FromServiceJourneyRef` / `ToServiceJourneyRef`.
-- Make sure not to generate identical `ServiceJourneyInterchange`s. Reuse them where possible.
+- A `ServiceJourneyInterchange` belongs to exactly one pair of journeys and cannot be reused for other journeys. If the same interchange applies on several days, define it only once and combine the days in one `AvailabilityCondition`. Several `ServiceJourneyInterchange`s for the same pair of journeys at the same stop are only needed if their content differs by day, e.g. the transfer time. Their `AvailabilityCondition`s must not overlap.
 - `@id` should be kept stable between exports.
 
 ## InterchangeRule
