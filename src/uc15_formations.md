@@ -335,6 +335,7 @@ Secondly, the PassengerStopAssignment that shows how the train is structured int
 - Formations are modelled with `CompoundTrain` (referenced from the `ServiceJourney` with `CompoundTrainRef`) and `Train`. `Block` is not used.
 - We don't invent additional `ScheduledStopPoint`s for the sectors. The `ScheduledStopPointRef` of a `PassengerBoardingPositionAssignment` references the `ScheduledStopPoint` of the platform; the sector is given by the `QuayRef` of the `PassengerStopAssignment`.
 - If the quay is too short for the full train, the train components whose doors stay closed get a `PassengerBoardingPositionAssignment` with `IsAllowed` `false` (see [Quay too short for the full train](#quay-too-short-for-the-full-train)).
+- If a coach is closed for the whole journey, the passage to the open coaches is also closed with `ThroughAccess` `noThroughAccess` (see [Closed coaches](#closed-coaches)).
 
 ## Quay too short for the full train
 In Furna (RhB), the quay (track 1) is too short for the RE 1014 (Klosters Platz – Landquart, line RE13), which runs with two train parts. Only the doors of the front train part open. HRDF only delivers this as info text 000089875: "Bitte benützen Sie für den Ausstieg in Furna den vordersten Zugteil."
@@ -358,3 +359,38 @@ In NeTEx, the `PassengerStopAssignment` of the formation in Furna contains one `
 ```
 
 See [example 24](./examples/24_NeTEx_CH_RhB_RE1014_Furna_Quay_Too_Short.xml). The formation itself (number of coaches, classes) is illustrative, as HRDF contains no formation data.
+
+## Closed coaches
+Some coaches of a train can be closed for passengers. There are two different cases:
+
+| Case | Doors | Passage to the open coaches | NeTEx |
+|------|-------|-----------------------------|-------|
+| Coach is closed for the whole journey | Closed at every stop | Closed | `IsAllowed` `false` at every stop and `ThroughAccess` `noThroughAccess` |
+| Doors stay closed at one stop, e.g. because the quay is too short | Closed at this stop only | Not changed | `IsAllowed` `false` at this stop only |
+
+If a coach is closed for the whole journey, it gets a `PassengerBoardingPositionAssignment` with `IsAllowed` `false` at **every** stop of the journey:
+
+```xml
+<PassengerBoardingPositionAssignment id="ch:1:PassengerBoardingPositionAssignment:closed-2" version="1">
+  <Description>Coach 2 is closed</Description>
+  <ScheduledStopPointRef ref="ch:1:sloid:7000:4:7" version="1"/>
+  <TrainComponentRef ref="ch:1:TrainComponent:2" version="1"/>
+  <IsAllowed>false</IsAllowed>
+</PassengerBoardingPositionAssignment>
+```
+
+In addition, the passage between the open and the closed coaches is closed. `ForwardCoupling` describes the passage to the coach **in front**. Therefore, it is set on the rear one of the two coaches. In this example, coach 1 is open and coach 2 behind it is closed:
+
+```xml
+<TrainComponent id="ch:1:TrainComponent:2" version="1">
+  <Label>2</Label>
+  <TrainElementRef ref="ch:1:TrainElement:2" version="1"/>
+  <ForwardCoupling>
+    <ThroughAccess>noThroughAccess</ThroughAccess>
+  </ForwardCoupling>
+</TrainComponent>
+```
+
+The IDs in these snippets are illustrative.
+
+> **Note** Single closed doors of a coach are not modelled yet. NeTEx offers `DeckEntranceAssignment` with `EntranceSetting` `lockedShut` for this. However, each door must then be defined as a `PassengerEntrance`, and the Swiss profile does not use this element yet.
