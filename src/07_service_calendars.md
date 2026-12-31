@@ -133,7 +133,7 @@ in this frame, never inline.
   -	`ServiceFacilitySet`
   -	`ServiceJourneyInterchange`
 - `AvailabilityCondition`s can be combined and ANDed (all the conditions must be fulfilled at the same time). Allowed elements to specify constraints are `FromDate`/`ToDate`, `ValidDayBits`, and `timebands` — **none of these is mandatory on its own**; an `AvailabilityCondition` may consist of only one
-  of them (e.g. only `FromDate`/`ToDate` for "summer only", only `timebands` for "school holiday period", or only `ValidDayBits` for "Sundays only").
+  of them (e.g. only `FromDate`/`ToDate` for "summer only", only `timebands` for "between 09:00 and 17:00", or only `ValidDayBits` for "Sundays only").
   **Concrete use case we already have:** every `AvailabilityCondition` in our examples combines `FromDate`/`ToDate` (the overall timetable period, e.g. one `Fahrplanjahr`) **with** `ValidDayBits` (the day-by-day pattern within that period) — this is the everyday case of the ANDing mechanism, directly equivalent to an HRDF "Verkehrsperiode + Bitfeld" combination. We do **not** currently have a use case that additionally combines `timebands` with the other two — see the note under [Timeband](#timeband) below.
 - Note: the frames `TimetableFrame`, `ServiceFrame` and `ServiceCalendarFrame` and their elements must have the same validity.
 - `@id` does not need to be kept stable between exports.
@@ -204,6 +204,7 @@ A period of time within a day, defined by a `StartTime` and an `EndTime` (e.g. `
 - `Timeband` is mainly used for frequency-based lines, to express the daily operating window of the service.
 - The Swiss profile uses only `StartTime` and `EndTime` for `Timeband`; the alternatives available in the general NeTEx model — `StartEvent`/`EndEvent` (e.g. `dusk`, `dawn`) and `Duration` — are not used.
 - `StartTime` and `EndTime` are given in local time, i.e. without any timezone indication (no `Z`, no `±hh:mm` offset). The format is `hh:mm:ss` as required by `xsd:time`; the seconds component carries no meaning and is always given as `00`.
+- A journey is included in a `Timeband` if its departure at the first stop lies between `StartTime` and `EndTime` (both inclusive). The arrival time is not relevant: with a `Timeband` from `09:00:00` to `17:00:00`, a journey that departs at 16:55 and arrives at 17:05 is included.
 - `Timeband`s are declared in the `ServiceCalendarFrame` and referenced from `AvailabilityCondition`/`timebands` via `TimebandRef`. Defining a `Timeband` inline inside an `AvailabilityCondition` is possible but should be avoided where the window is reusable.
 - `Timeband` is **not** used inside `DayType` — see [DayType](#daytype).
 - `Timeband` was used in RG 1.0 for `InterchangeRuleTiming`s. This is not applicable in RG 2.0, since `InterchangeRule` is not used (see [uc03 Transfers](uc03_transfers.md)).
@@ -231,5 +232,3 @@ Assignment of a date to `DayType`. The `DayType`s of the Swiss profile represent
 #### Usage Notes
 - We currently use `DayTypeAssignment` only for the national holidays.
 - `@id` should be kept stable between exports.
-
-
