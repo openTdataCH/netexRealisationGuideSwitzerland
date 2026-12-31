@@ -19,28 +19,32 @@ The following table shows how we will map HRDF tables into NeTEX.
 
 ### Priority of transfer times
 
-If several transfer times apply to the same transfer, the first matching rule in the following order applies. The order is the one in which HAFAS applies the HRDF transfer times (HAFAS raw data format 5.40.72, chapter 8).
+If several transfer times apply to the same transfer, the first matching rule in the following order applies.
 
-| Priority | HRDF                                | NeTEx RG2.0                                                                  |
-|----------|-------------------------------------|----------------------------------------------------------------------------|
-| 1        | UMSTEIGZ (journey pair)             | `ServiceJourneyInterchange`                                                |
-| 2        | UMSTEIGL at a stop                  | `ServiceJourneyInterchange` (resolved per journey pair)                    |
-| 3        | UMSTEIGV at a stop                  | `DefaultConnection` with `StopPlaceRef` and `OperatorRef`                  |
-| 4        | UMSTEIGB at a stop                  | `DefaultConnection` with `StopPlaceRef`, without `OperatorRef`             |
-| 5        | UMSTEIGL global                     | `ServiceJourneyInterchange` (resolved per journey pair)                    |
-| 6        | UMSTEIGV global                     | `DefaultConnection` with `OperatorRef`, without `StopPlaceRef`             |
-| 7        | Standard transfer time (UMSTEIGB `9999999`) | `DefaultConnection` per mode pair, without `StopPlaceRef` and `OperatorRef` |
+| Priority | NeTEx RG2                                                                   | HRDF                                        |
+|----------|-----------------------------------------------------------------------------|---------------------------------------------|
+| 1        | `ServiceJourneyInterchange`                                                 | UMSTEIGZ, otherwise UMSTEIGL                |
+| 2        | `DefaultConnection` with `StopPlaceRef` and `OperatorRef`                   | UMSTEIGV at a stop                          |
+| 3        | `DefaultConnection` with `StopPlaceRef`, without `OperatorRef`              | UMSTEIGB at a stop                          |
+| 4        | `DefaultConnection` with `OperatorRef`, without `StopPlaceRef`              | UMSTEIGV global                             |
+| 5        | `DefaultConnection` per mode pair, without `StopPlaceRef` and `OperatorRef` | Standard transfer time (UMSTEIGB `9999999`) |
 
 A `DefaultConnection` that references operators therefore only takes precedence over the transfer time of a stop if it is defined for that stop. A global operator rule ranks below the transfer time of the stop.
+
+The order is based on the one in which HAFAS applies the HRDF transfer times (HAFAS raw data format 5.40.72, chapter 8). HRDF ranks UMSTEIGZ above UMSTEIGL. As both result in a `ServiceJourneyInterchange`, they cannot be distinguished in NeTEx. The conflict is therefore resolved during the export:
+- If both UMSTEIGZ and UMSTEIGL apply to a journey pair on the same operating day, only the `ServiceJourneyInterchange` from UMSTEIGZ is exported for that day.
+- HRDF ranks a global UMSTEIGL below UMSTEIGV and UMSTEIGB at a stop. It is therefore only exported as `ServiceJourneyInterchange` if no rule of priority 2 or 3 applies.
 
 DURCHBI and METABHF are not part of this order: DURCHBI is a through-service (`StaySeated`), not a transfer time, and METABHF is a `SiteConnection` between two different stops.
 
 ### Export guarantees
 
 The export guarantees that:
-- for two service journeys and `FromPointRef` / `ToPointRef`, maximum one `ServiceJourneyInterchange` will be produced
+- for two service journeys and `FromPointRef` / `ToPointRef`, maximum one `ServiceJourneyInterchange` will apply per operating day. Several `ServiceJourneyInterchange`s with different transfer times are possible if their `AvailabilityCondition`s do not overlap.
 - for a stop, maximum one `DefaultConnection` without `OperatorRef` will provide the transfer time at that stop
 - for a combination of stop (or whole network), operator pair and product category pair, maximum one `DefaultConnection` will provide the transfer time
+
+> **TODO** The resolution of UMSTEIGZ and UMSTEIGL during the export and the export guarantees need to be confirmed by INFO+.
 
 ## Transfer times at a given StopPlace (UMSTEIGB)
 Defines the default transfer time at a specific stop place, regardless of operator or line.
