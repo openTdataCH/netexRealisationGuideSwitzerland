@@ -16,3 +16,10 @@ crossing partway through a journey is not explicitly flagged anywhere — it
 follows implicitly from cumulating `DepartureTime` with the `RunTime`/`WaitTime`
 values of the `TimeDemandType`. No additional element is needed or available
 for this case.
+
+## Case 3: The clock changes during the night
+
+`DepartureDayOffset` counts calendar days, not periods of 24 hours. Example: A night bus
+belongs to Saturday, 24 October 2026, and has a `DepartureTime` of `02:30:00` and a
+`DepartureDayOffset` of `1`. It starts on Sunday, 25 October 2026, at the second 02:30
+(winter time). See [Change between Summer and Winter Time](03_xml_modelling.md#change-between-summer-and-winter-time).
