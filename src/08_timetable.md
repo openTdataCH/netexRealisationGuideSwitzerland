@@ -84,7 +84,7 @@ A `ServiceJourney` represents a planned trip in the timetable operating on a rec
 - A `ServiceJourney`can be associated with exactly one `ServiceJourneyPattern` and `TimeDemandType`.
 - `@id` needs to be kept stable between exports if possible. However, when new variants are used for different operating days, it changes.
 - Tarif codes (`TC`) and region codes (`RN`) are put into a key/value pair (see example).
-- `DepartureTime` is used without UTC time zone or offset. Otherwise, the ServiceJourney would need to be duplicated form winter and summer time. and we would need additional `AvailabilityCondition`s.  For frequency purpose additional service journeys would need to be squeezed in, when during the change additional ones are needed to maintain the frequency.  In such cases UTC must be used to clarify for those additional journeys when it starts.
+- `DepartureTime` is given in local time, without `Z` or offset. Otherwise, each `ServiceJourney` would be needed twice, for summer and for winter time, with additional `AvailabilityCondition`s. The only exception is the first hour from 02:00 to 02:59 in October, see [Change between Summer and Winter Time](03_xml_modelling.md#change-between-summer-and-winter-time).
 - We don't have a `LineRef` here, because we have it in the `ServiceJourneyPattern`.
 - If there exists a sjyid for a `ServiceJourney` then it always to be put into the `privateCodes/PrivateCode` with `type="sjyid`.
 - A negative `DepartureDayOffset` will be very rare. It may be used, when e.g. the train starts a day before for a different operator, and we only see it at the current day and want to preserve the operating day. 
@@ -102,9 +102,11 @@ If a specific stop is visited multiple time this is only a problem, when there a
 If the same link between two stops is traveled twice with a different `RunTime`, then the `JourneyRunTime` needs to be different, but it can keep the same `TimingLinkRef` as the time is stored in the `JourneyRunTime` and not the `RunTime`. 
 
 ## Very special case: two ServiceJourneys during change from summer to winter time
-In this case:
-- the first `ServiceJourney` is the one that is "meant"-
-- if there is a second run in the second time 02:00 to 03:00, then an additional `ServiceJourney` must be created with a new `sjyid` for that given operating day and the `DepartureTime` must be indicated as UTC. E.g. `02:33:00Z`.
+In October, the hour from 02:00 to 02:59 exists twice:
+- A `DepartureTime` in local time always means the second hour (winter time).
+- A journey that starts in the first hour (summer time) needs a separate `ServiceJourney` with its own `sjyid`. It is only valid on this operating day, and the `DepartureTime` is given in UTC. Example: The first 02:33 is `00:33:00Z`.
+
+The rules for both nights are described in [Change between Summer and Winter Time](03_xml_modelling.md#change-between-summer-and-winter-time).
 
 ## JourneyPart
 For `JourneyPart` see [uc05_journey_parts](uc05_journey_parts.md).

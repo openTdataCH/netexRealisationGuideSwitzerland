@@ -206,6 +206,7 @@ A period of time within a day, defined by a `StartTime` and an `EndTime` (e.g. `
 - `StartTime` and `EndTime` are given in local time, i.e. without any timezone indication (no `Z`, no `±hh:mm` offset). The format is `hh:mm:ss` as required by `xsd:time`; the seconds component carries no meaning and is always given as `00`.
 - `Timeband`s are declared in the `ServiceCalendarFrame` and referenced from `AvailabilityCondition`/`timebands` via `TimebandRef`. Defining a `Timeband` inline inside an `AvailabilityCondition` is possible but should be avoided where the window is reusable.
 - `Timeband` is **not** used inside `DayType` — see [DayType](#daytype).
+- For times from 02:00 to 02:59 in the nights when the clock changes, see [Change between Summer and Winter Time](03_xml_modelling.md#change-between-summer-and-winter-time).
 - `Timeband` was used in RG 1.0 for `InterchangeRuleTiming`s. This is not applicable in RG 2.0, since `InterchangeRule` is not used (see [uc03 Transfers](uc03_transfers.md)).
 - `@id` should be kept stable between exports.
 

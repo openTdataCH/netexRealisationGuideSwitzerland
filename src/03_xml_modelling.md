@@ -237,6 +237,27 @@ Times that pass midnight of the current `OperatingDay` are marked with a `DayOff
 If a `ServiceJourney` runs over midnight, `DepartureDayOffset` (on `ServiceJourney`) is used for the start of the journey. Since `TimeDemandType` only holds relative durations (`RunTime`/`WaitTime`), there is no separate `DayOffset` element within `TimeDemandType` — any midnight crossing during the journey follows implicitly from cumulating `DepartureTime` with the `RunTime`/`WaitTime` values.
 
 
+### Change between Summer and Winter Time
+
+Times are given in local time, without `Z` or offset. The time zone is defined in `FrameDefaults` (`Europe/Zurich`). In the two nights when the clock changes, the times from 02:00 to 02:59 are special. **In both nights, a local time from 02:00 to 02:59 is always interpreted as winter time (UTC+1):**
+
+| Night | What happens | `DepartureTime` `02:30:00` means | In UTC |
+|-------|--------------|----------------------------------|--------|
+| March (to summer time) | 02:30 does not exist | 03:30 summer time (one hour later) | `01:30:00Z` |
+| October (to winter time) | 02:30 exists twice | The **second** 02:30 (winter time) | `01:30:00Z` |
+
+A journey that starts at the **first** 02:30 in October (summer time) cannot be given in local time. Its `DepartureTime` is given in UTC: `00:30:00Z`.
+
+The following rules apply to all elements with a local time:
+
+- **UTC:** A time with `Z` at the end is UTC. A time without `Z` is local time. UTC is only used for journeys that start in the first hour from 02:00 to 02:59 in October.
+- **`DepartureDayOffset`:** It counts calendar days, not periods of 24 hours. First, the offset is added to the operating day. Then, the `DepartureTime` is applied to this date.
+- **`RunTime` and `WaitTime`:** They are always real durations. If the clock changes during the journey, the missing or additional hour must not be included. Example: In March, a train departs at 01:57 and arrives at the next stop at 03:01. The `RunTime` is `PT4M`, not `PT64M`.
+- **`Timeband`:** The local times are compared as they are written. A `DepartureTime` in UTC is first converted to local time.
+
+If a journey does not run in one of these nights, this day is excluded in the `ValidDayBits`.
+
+
 ### Ordering of Elements
 XML is ordered by definition. If there are sequences of elements e.g. `PointsInJourneyPattern` they are always ordered.
 

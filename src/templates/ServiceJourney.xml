@@ -90,10 +90,10 @@
 								<!-- ch-note: Only the value planned is allowed. We might add the others, like cancelled, later. -->
 								planned
 							</ServiceAlteration>
-							<DepartureTime><!-- ch-usage: expected --><!-- ch-note: Usually local time. Otherwise we have problems with summer time. See Usage Notes. -->06:21:00</DepartureTime>
+							<DepartureTime><!-- ch-usage: expected --><!-- ch-note: Local time without `Z`. Only journeys that start in the first hour from 02:00 to 02:59 in October (change to winter time) use UTC with `Z`. See Usage Notes. -->06:21:00</DepartureTime>
 							<DepartureDayOffset>
 								<!-- ch-usage: optional -->
-                                <!-- ch-note: 0 for current operating day. Could also be negative. -->
+                                <!-- ch-note: Number of calendar days after the operating day. 0 for current operating day. Could also be negative. -->
 								0
 							</DepartureDayOffset>
 							<ServiceJourneyPatternRef ref="ch:1:ServiceJourneyPattern:1" versionRef="1">
